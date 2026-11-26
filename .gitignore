@@ -1,0 +1,31 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Insumos de clientes (confidencial)
+casos/
+
+# Saídas de execução
+runs/
+
+# Material bruto da engenharia reversa (renders, extração, cópias, gates) — pesado e com dados de clientes FSS
+referencias/
+evals/runs/
+
+# Referências originais e mapa com exemplos comerciais dos Scripts
+/Apresentações de Exemplo/
+/Scripts/
+/knowledge/references/mapa-script-deck.md
+
+# Dependências e build
+node_modules/
+dist/
+.turbo/
+
+# Claude Code local
+.claude/settings.local.json
+
+# Sistema
+Thumbs.db
+.DS_Store

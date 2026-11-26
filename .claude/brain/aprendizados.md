@@ -1,0 +1,8 @@
+# Aprendizados
+
+- 2026-11-26 · Conectores MCP: servidor adicionado com `claude mcp add` só aparece em sessão nova (ou após Reload Window); o `claude` não está no PATH, usar o executável da extensão do VS Code.
+- 2026-11-26 · Referências: os .pptx têm muito visual em imagem de fundo/layout; extração por python-pptx não basta para analisar design, é preciso renderizar os slides.
+- 2026-11-26 · Referências: o deck Full Stack empilha vários produtos como downsell; não é modelo de "um pitch com vários produtos".
+- 2026-11-26 · Referências (inventário): 577 slides, 42 ocultos; só 31 slides têm notas com texto (pactos vêm dos Scripts, não dos decks); todos 16:9 no tamanho padrão do Google Slides; 40–60 arquivos de fonte embutidos por deck (Montserrat, Poppins, Saira, Inter, Sora, Helvetica Neue…); mídia só PNG/JPG. Ordem dos slides = `sldIdLst` do presentation.xml (python-pptx), não o número do arquivo slideN.xml.
+- 2026-11-26 · Ancoragem nas referências: total ancorado 3,5×–6× o preço de tabela; condição especial 15%–35% abaixo da tabela.
+- 2026-11-26 · Calibração FSAI: conferir as folhas de contato junto da extração. O indicador automático de texto em imagem deixou passar a copy de elementos no layout e sinalizou um slide cujo texto de apoio era editável. Conferir também valores entre os entregáveis e a tabela de ancoragem.
