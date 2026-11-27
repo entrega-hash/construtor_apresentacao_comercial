@@ -25,6 +25,12 @@ No ambiente de build do frontend, configure `VITE_SUPABASE_URL` e `VITE_SUPABASE
 
 Para o worker, configure `SUPABASE_URL`, `SUPABASE_SECRET_KEY` ou `SUPABASE_SERVICE_ROLE_KEY`, `PRESENTATION_WORKER_DATA`, `ENGINE_PYTHON` e, quando necessário, `ENGINE_CHROME`. Instale e compile os templates, instale PyMuPDF e execute `pnpm web:worker`. Use um volume persistente para a pasta do worker. O arquivo de revisão e os insumos assinados precisam estar disponíveis quando o operador aprovar a geração.
 
+### Worker em contêiner
+
+Na raiz do repositório, gere a imagem com `docker build -f packages/web/worker.Dockerfile -t apresentacoes-worker .`. O contexto do build inclui apenas código e dependências declaradas do worker. Configure `SUPABASE_URL` e `SUPABASE_SECRET_KEY` como variáveis privadas no serviço de hospedagem.
+
+Execute uma instância do worker e monte um volume persistente gravável pelo UID 1000 em `/data`. Mantenha esse caminho e o volume entre atualizações. O Chromium roda como usuário sem privilégios e precisa de um ambiente que suporte seu sandbox. No Docker, siga o [perfil seccomp documentado pelo Playwright](https://playwright.dev/docs/docker#crawling-and-scraping).
+
 ## Verificação
 
 ```powershell

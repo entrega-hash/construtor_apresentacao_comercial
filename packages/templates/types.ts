@@ -13,6 +13,7 @@ export interface SlideTheme {
     specialLabel: string;
     specialPrice: string;
   };
+  light?: { background: string; surface: string; text: string; muted: string; accentText: string; line: string };
   typography: {
     headingFamily: string;
     bodyFamily: string;

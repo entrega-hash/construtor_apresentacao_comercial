@@ -4,7 +4,7 @@ Porta de entrada da memória viva. Leia este índice + `preferencias.md` + `stat
 
 ## Índice
 - [preferencias.md](preferencias.md) — preferências do projeto (prevalecem sobre o pacote MIB)
-- [status.md](status.md) — Calibração aprovada pelo responsável e app web validado em modo local
+- [status.md](status.md) — Publicação pausada. Calibração com Galvão & Silva e Retoma 40+. Direção de arte própria por empresa em 27/11/2026
 - [aprendizados.md](aprendizados.md) — armadilhas e o que funcionou
 - [decisoes/DEC-001-saida-pdf-de-imagens.md](decisoes/DEC-001-saida-pdf-de-imagens.md) — saída = PDF de slides-imagem 4K; PPTX descartado (26/11/2026)
 - [decisoes/DEC-002-composicao-hibrida.md](decisoes/DEC-002-composicao-hibrida.md) — IA de imagem no visual, HTML/CSS no texto, render → PNG (26/11/2026)

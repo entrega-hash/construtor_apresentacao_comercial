@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 import { readJson } from "./sources.mjs";
-import { approveRun, approvedRun, closerNotes, exportNotes, prepareCase } from "./workflow.mjs";
+import { approveRun, approvedRun, closerNotes, deliveryRun, exportNotes, prepareCase, reviewedRun } from "./workflow.mjs";
 import { proposeCase, proposeSemanticCase } from "./proposal.mjs";
 import { evaluate } from "./evaluate.mjs";
 
@@ -14,7 +14,9 @@ const compositor = new URL("dist/index.js", templates);
 const rasterizer = fileURLToPath(new URL("rasterize.py", import.meta.url));
 const usage = [
   "pnpm engine propose --case <insumos.json> --run <nova-proposta> [--semantic [--product <nome>]]",
-  "pnpm engine prepare --case <caso.json> --run <nova-execução>",
+  "pnpm engine prepare --case <caso.json> --run <nova-execução> [--draft]",
+  "pnpm engine preview --run <execução> --out <nova-pasta> [--browser <executável>]",
+  "pnpm engine deliver --run <execução> --out <nova-pasta> [--browser <executável>]",
   "pnpm engine approve --run <execução> --digest <hash-da-revisão> --by <operador>",
   "pnpm engine build --run <execução> --out <nova-pasta> [--browser <executável>]",
   "pnpm engine render --slides <slides.json> --out <nova-pasta> [--browser <executável>]",
@@ -97,10 +99,11 @@ async function renderDeck(deck, inputDir, out, browser, snapshot) {
     const rasterArgs = [rasterizer, browserPdf, deliverable, String(deck.slides.length)];
     if (snapshot) {
       const check = join(stage, "qa-input.json");
-      writeFileSync(check, JSON.stringify({ copy: deck.slides.map((slide) => slide.copy), notes: closerNotes(snapshot) }), "utf8");
+      writeFileSync(check, JSON.stringify({ copy: deck.slides.map((slide) => slide.copy), notes: closerNotes(snapshot), preview: snapshot.draft === true }), "utf8");
       rasterArgs.push(check);
     }
-    run(process.env.ENGINE_PYTHON ?? "python", rasterArgs, "Exportação do PDF", 180_000);
+    const rasterTimeout = Math.max(180_000, deck.slides.length * 8_000);
+    run(process.env.ENGINE_PYTHON ?? "python", rasterArgs, "Exportação do PDF", rasterTimeout);
     if (existsSync(output)) throw new Error("A pasta de saída foi criada por outro processo.");
     if (snapshot) exportNotes(snapshot, deliverable);
     renameSync(deliverable, output);
@@ -121,9 +124,11 @@ async function main() {
   }
   const options = {
     propose: { case: { type: "string" }, run: { type: "string" }, semantic: { type: "boolean" }, product: { type: "string" } },
-    prepare: { case: { type: "string" }, run: { type: "string" } },
+    prepare: { case: { type: "string" }, run: { type: "string" }, draft: { type: "boolean" } },
     approve: { run: { type: "string" }, digest: { type: "string" }, by: { type: "string" } },
     build: { run: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
+    preview: { run: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
+    deliver: { run: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
     render: { slides: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
     eval: { corpus: { type: "string" }, out: { type: "string" } },
   };
@@ -139,7 +144,7 @@ async function main() {
     return;
   }
   if (action === "prepare" && values.case && values.run) {
-    const result = prepareCase(values.case, values.run);
+    const result = prepareCase(values.case, values.run, { draft: values.draft });
     console.log(result.missing.length
       ? `Briefing com ${result.missing.length} pendência(s). Consulte revisao.md.`
       : `Roteiro pronto para revisão. Digest: ${result.digest}`);
@@ -152,6 +157,16 @@ async function main() {
   }
   if (action === "build" && values.run && values.out) {
     const snapshot = approvedRun(values.run);
+    await renderDeck(snapshot.deck, resolve(values.run), values.out, values.browser, snapshot);
+    return;
+  }
+  if (action === "preview" && values.run && values.out) {
+    const snapshot = { ...reviewedRun(values.run), draft: true };
+    await renderDeck(snapshot.deck, resolve(values.run), values.out, values.browser, snapshot);
+    return;
+  }
+  if (action === "deliver" && values.run && values.out) {
+    const snapshot = deliveryRun(values.run);
     await renderDeck(snapshot.deck, resolve(values.run), values.out, values.browser, snapshot);
     return;
   }

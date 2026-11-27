@@ -26,7 +26,7 @@ Faixas de slides, tempo projetado e razão 3,5×–6× entre total ancorado e pr
 | Contraste | Medir o texto contra o fundo sob a caixa. Exigir ao menos 4,5:1 para corpo e 3:1 para títulos, conforme o PRD. |
 | Preços e cálculos | Revalidar origem, versão, moeda, total, entradas, parcelas e descontos. Revalidar a natureza hipotética ou projetada quando for o caso. |
 | Marca | Conferir cores aprovadas, fontes, versão de logo, tamanho, área de proteção e usos proibidos. Comparar visualmente com o Brand Board. |
-| Imagens | Comprovar origem de pessoas, prints, marcas e provas. Verificar nitidez, artefatos, texto espúrio, recortes e adequação ao brief. |
+| Imagens | Comprovar origem de pessoas, prints, marcas e provas. Confirmar que as peças pertencem à empresa ou foram produzidas para a oferta atual. Verificar nitidez, artefatos, texto espúrio, recortes e adequação ao brief. |
 | Função no pitch | Conferir que o slide cumpre seu objetivo, guia o olhar para a ideia principal e funciona na posição relativa aos vizinhos. |
 
 Corrija o slide e reexecute os testes afetados. Registre até três tentativas conforme o PRD. Se o problema persistir, mantenha `pending`, motivo e próxima ação. Cada imagem do PDF final precisa ter QA aprovado; resolva itens que impedem a exportação da sequência completa.

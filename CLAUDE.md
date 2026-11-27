@@ -22,8 +22,9 @@ Ancoragem → Fechamento**, na identidade visual da empresa vendedora.
 ## Guardrails
 - Zero fabricação: números, cases, depoimentos, logos de terceiros e fotos de pessoas reais só vêm dos insumos. Falta → placeholder + Relatório de Pendências.
 - Preços sempre recebidos; valor de ancoragem sem origem → "PROPOSTA — APROVAR".
-- A marca da empresa vendedora é lei; as referências da Full Sales ditam estrutura e acabamento, nunca cores ou fontes.
+- A marca da empresa vendedora é lei. Preserve das referências o script, a ordem, a função de cada slide e os critérios de design. Crie uma direção de arte própria para cada empresa. Nenhum slide, mockup, fotografia, fundo, ilustração ou composição final de outro cliente entra no novo deck.
 - Texto do slide é HTML/CSS (composição híbrida); nada de copy dentro de imagem gerada, exceto Modo B com verificação.
+- Entrega editorial completa. Quando faltar demonstração visual de um entregável, construa uma amostra fictícia coerente com o negócio, identifique-a como exemplo e mostre o artefato preenchido no formato adequado ao uso. Nos slides do método, conecte a fala e o texto a uma cena, tela ou documento que materialize a etapa. Faça o QA e exporte o pacote para apresentação sem exigir revisão humana intermediária.
 - Créditos pagos (fal, Recraft, Higgsfield, Claude API): lote ou modelo caro só com confirmação e custo estimado.
 - Insumos de clientes são confidenciais: `casos/` fora do git. Sem segredo no repositório. Sem commit/push sem ordem explícita.
 - Tudo em português do Brasil.

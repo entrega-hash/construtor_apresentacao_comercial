@@ -96,13 +96,15 @@ export function applySlideOrder(result, order) {
   result.plan = order.map((sourceSlide, i) => ({ ...plan[sourceSlide - 1], sourceSlide, slide: i + 1 }));
 }
 
-export function planCase(data, documents, base) {
+export function planCase(data, documents, base, { draft = false } = {}) {
   const missing = [];
   const warnings = [];
   if (!data || typeof data !== "object") {
     return { missing: ["Preencha briefing no arquivo do caso."], warnings };
   }
   const { empresa, autoridade, provas, publico, metodo, produto, precos, marca } = data;
+  const pricingPending = draft && precos == null;
+  const hasTestimonials = provas != null || empresa?.marcos == null;
   const sourceById = new Map(documents.map(({ id, text }) => [id, normalize(text)]));
   const check = (condition, message) => { if (!condition) missing.push(message); };
   const matchesSource = (ref) => str(ref?.documento) && str(ref?.trecho) &&
@@ -118,14 +120,33 @@ export function planCase(data, documents, base) {
 
   check(str(empresa?.nome) && str(empresa?.promessa), "Informe o nome e a promessa da empresa.");
   check(str(autoridade?.nome) && list(autoridade?.credenciais, 3), "Informe uma bio com nome e ao menos três credenciais verificadas.");
-  check(Array.isArray(provas) && new Set(provas.map((proof) => str(proof?.depoimento) ? normalize(proof.depoimento).toLowerCase() : null).filter(Boolean)).size >= 3,
-    "Informe ao menos três provas distintas com fonte.");
+  if (hasTestimonials) {
+    check(Array.isArray(provas) && new Set(provas.map((proof) => str(proof?.depoimento) ? normalize(proof.depoimento).toLowerCase() : null).filter(Boolean)).size >= 3,
+      "Informe ao menos três depoimentos distintos com fonte ou use marcos institucionais documentados.");
+  }
+  if (empresa?.marcos != null) {
+    check(Array.isArray(empresa.marcos) && new Set(empresa.marcos.map((event) => str(event?.texto) ? normalize(event.texto).toLowerCase() : null).filter(Boolean)).size >= 3,
+      "Informe ao menos três marcos institucionais distintos com fonte.");
+    if (Array.isArray(empresa.marcos)) empresa.marcos.forEach((event, index) => {
+      check(str(event?.texto), `Informe o texto do marco institucional ${index + 1}.`);
+      evidence(event, `marco institucional ${index + 1}`);
+    });
+  }
   check(str(publico?.descricao) && list(publico?.dores, 3), "Informe o público e três dores identificadas.");
+  if (publico?.estadoIdeal != null) {
+    check(list(publico.estadoIdeal, 3) && publico.estadoIdeal.length === publico.dores?.length,
+      "Informe um estado desejado para cada desafio do público.");
+  }
   check(str(metodo?.nome) && str(metodo?.promessa), "Informe o método e sua promessa com origem nos insumos.");
   check(str(produto?.nome) && str(produto?.definicao) && Array.isArray(produto?.entregaveis) && produto.entregaveis.length > 0,
     "Informe o produto, a definição e ao menos um entregável.");
-  check(Boolean(payment(precos?.regular)) && Boolean(payment(precos?.especial)) && comparablePrices(precos.regular, precos.especial) &&
-    str(precos?.nomeCondicao), "Confirme preços, nome da condição e pagamento; a soma de entrada e parcelas deve bater com o total declarado.");
+  if (pricingPending) {
+    warnings.push("Honorários e condições comerciais pendentes de confirmação. A prévia termina com a definição do próximo passo.");
+  } else {
+    check(Boolean(payment(precos?.regular)) && Boolean(payment(precos?.especial)) && comparablePrices(precos.regular, precos.especial) &&
+      str(precos?.nomeCondicao), "Confirme preços, nome da condição e pagamento; a soma de entrada e parcelas deve bater com o total declarado.");
+    evidence(precos, "preços");
+  }
   const requiredColors = ["background","surface","text","muted","accent","accentText","line","specialBackground","specialText","specialLabel","specialPrice"];
   const theme = marca?.theme;
   check(str(theme?.brandName) && requiredColors.every((key) => /^#[0-9a-f]{6}$/i.test(theme.colors?.[key] ?? "")) &&
@@ -134,7 +155,7 @@ export function planCase(data, documents, base) {
     "Informe logo e tema de marca com a paleta e a tipografia.");
 
   for (const [group, label] of [[empresa,"empresa"],[autoridade,"bio"],[publico,"público"],[metodo,"método"],
-    [produto,"produto"],[precos,"preços"],[marca,"marca"]]) evidence(group, label);
+    [produto,"produto"],[marca,"marca"]]) evidence(group, label);
   if (Array.isArray(provas)) provas.forEach((proof, i) => {
     check(str(proof?.depoimento) && str(proof?.atribuicao), `Informe o conteúdo e a atribuição da prova ${i + 1}.`);
     evidence(proof, `prova ${i + 1}`);
@@ -180,7 +201,7 @@ export function planCase(data, documents, base) {
   const marketTotal = allMarketValues ? produto.entregaveis.reduce((sum, item) => sum + item.valorMercadoCentavos, 0) : null;
   check(marketTotal === null || cents(marketTotal), "Confirme o total dos valores de mercado, pois a soma excede a faixa suportada.");
   if (!allMarketValues) warnings.push("Ancoragem qualitativa: a tabela exige até dez entregáveis com valores documentados.");
-  if (marketTotal !== null && precos.regular.modalidade !== "recorrente") {
+  if (marketTotal !== null && !pricingPending && precos.regular.modalidade !== "recorrente") {
     const ratio = marketTotal / precos.regular.totalCentavos;
     if (ratio < 3.5 || ratio > 6) warnings.push("Total ancorado fora da faixa observada de 3,5× a 6× o preço de tabela.");
   }
@@ -201,7 +222,11 @@ export function planCase(data, documents, base) {
   add(blocks[0], "E02", "foto-esq-credenciais-dir",
     { nome: autoridade.nome, cargo: autoridade.cargo, credenciais: autoridade.credenciais },
     [autoridade], "Apresentar a autoridade.", undefined, { retrato });
-  for (let i = 0; i < provas.length; i += 6) {
+  if (empresa.marcos) {
+    add(blocks[0], "E04", "linha-do-tempo", { titulo: "Trajetória do escritório", marcos: empresa.marcos.map((event) => event.texto) },
+      empresa.marcos, "Apresentar marcos institucionais verificáveis.");
+  }
+  for (let i = 0; i < (provas?.length ?? 0); i += 6) {
     const group = provas.slice(i, i + 6);
     add(blocks[0], "E05", "colagem-de-depoimentos", {
       titulo: "Provas e resultados", extratos: group.map((proof) => proof.depoimento), atribuicoes: group.map((proof) => proof.atribuicao),
@@ -209,6 +234,10 @@ export function planCase(data, documents, base) {
   }
   add(blocks[1], "C01", "grade-de-dores", { titulo: publico.descricao, dores: publico.dores }, [publico],
     "Mostrar os desafios relatados pelo público.", "Esse panorama corresponde à sua situação hoje?");
+  if (publico.estadoIdeal) {
+    add(blocks[1], "C02", "comparativo-duas-colunas", { titulo: "Do risco à estratégia", dores: publico.dores, "estado-ideal": publico.estadoIdeal },
+      [publico], "Relacionar cada risco a uma frente de trabalho aplicável.");
+  }
   add(blocks[2], "M01", "abertura-do-metodo", { "nome-do-metodo": metodo.nome, promessa: metodo.promessa },
     [metodo], "Explicar a proposta do método.", "Qual parte do método faz mais sentido para o seu caso?");
   if (metodo.pilares) {
@@ -224,7 +253,8 @@ export function planCase(data, documents, base) {
     }, material ? [item, item.material] : [item], "Explicar como o entregável será usado.", undefined, { material });
   }
   add(blocks[3], "P09", "pergunta-central", { pergunta: "Dúvidas?" }, [], "Resolver dúvidas antes de falar sobre valores.", "Faz sentido para sua situação hoje?");
-  add(blocks[4], "A01", "pergunta-central", { pergunta: "Quanto vale?" }, [produto], "Introduzir a recapitulação de valor.");
+  add(blocks[4], "A01", "pergunta-central", { pergunta: pricingPending ? "O que está em jogo?" : "Quanto vale?" },
+    [produto], "Introduzir a recapitulação de valor.");
   if (marketTotal !== null) {
     add(blocks[4], "A03", "tabela-de-valor", {
       titulo: "Valor dos entregáveis", itens: produto.entregaveis.map((item) => item.nome),
@@ -241,6 +271,12 @@ export function planCase(data, documents, base) {
       add(blocks[4], "P03", "grade-de-entregas", { titulo: "O que está incluído", itens: group.map((item) => item.nome) },
         group, "Recapitular os entregáveis.");
     }
+  }
+  if (pricingPending) {
+    add(blocks[5], "F05", "agradecimento-e-marca", { agradecimento: "Próximo passo: definir o escopo" },
+      [produto], "Revisar o escopo e alinhar os dados necessários para formalizar uma proposta.",
+      "Podemos alinhar agora o que deve entrar na proposta?");
+    return { missing, warnings, plan, brandBoard, deck: { title: `${empresa.nome} · ${produto.nome}`, fonts, slides } };
   }
   add(blocks[5], "F01", "preco-em-destaque",
     { produto: produto.nome, "preco-regular": amount(precos.regular), parcelamento: payment(precos.regular) },

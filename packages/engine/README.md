@@ -26,10 +26,10 @@ Adicione em cada seção, prova e entregável uma `referencia: { documento, trec
 
 | Campo | Dados |
 |---|---|
-| `empresa` | `nome`, `promessa` |
+| `empresa` | `nome`, `promessa`, `marcos` opcionais em `{ texto, referencia }` |
 | `autoridade` | `nome`, `cargo` opcional, `credenciais` e `retrato` opcional |
-| `provas` | Pelo menos três conteúdos distintos em `{ depoimento, atribuicao, referencia }` |
-| `publico` | `descricao`, `dores` |
+| `provas` | Pelo menos três depoimentos distintos em `{ depoimento, atribuicao, referencia }`. Uma lista de três a seis marcos institucionais documentados pode ocupar esse trecho do roteiro. |
+| `publico` | `descricao`, `dores` e, opcionalmente, `estadoIdeal` com uma resposta na ordem de cada dor |
 | `metodo` | `nome`, `promessa` |
 | `produto` | `nome`, `definicao`, `entregaveis`, cada qual com `nome`, `beneficio` e `detalhes` opcionais |
 | `precos` | `nomeCondicao`, `regular` e `especial` |
@@ -60,6 +60,28 @@ Para mostrar um print ou um mockup autorizado, inclua `material: { src, alt, ref
 `prepare` grava `ingestao.json`, `briefing.json`, `roteiro.json` e `revisao.md`. O roteiro segue os seis blocos e registra a origem por slide. Quando houver lacunas, ajuste o JSON do caso e prepare uma nova execução.
 
 `approve` vincula a decisão do operador ao digest da revisão. `build` confere a aprovação e os hashes dos insumos, logo e fontes antes de compor. A pasta de saída deve ser nova. A exportação confere a copy aprovada no PDF do navegador e inclui PDF em 4K, PDF leve em 1080p, PNGs individuais, roteiro do closer em PDF e Markdown, pendências, `deck.json` e `qa.json`.
+
+Para revisar o deck completo quando os valores precisam de confirmação, deixe `precos` ausente, prepare com `pnpm engine prepare --case caminho/caso.json --run runs/revisao-interna --draft` e use `pnpm engine preview --run runs/revisao-interna --out runs/previa`. A prévia conferida traz uma marca de revisão em cada slide e o fechamento direciona à definição do escopo. Para liberar uma versão comercial, confirme `precos` nos insumos e prepare uma execução sem `--draft`.
+
+### Roteiro comercial editorial
+
+Para compor a apresentação completa, o agente pode escrever `roteiroEditorial` no caso, com `titulo`, `pendencias` e `slides`. Mantenha a identidade em `briefing.marca` e os insumos em `documents`. Cada slide recebe `bloco`, `arquetipo`, `layout`, `copy` com `titulo` e os demais textos, `fontes` com trechos literais e `fala` para o roteiro do closer. `pacto` é opcional. `titulos` e `detalhes` formam pares de cards. O roteiro usa os seis blocos comerciais em ordem e passa pela mesma conferência de fontes e exportação.
+
+As composições são `hero`, `statement`, `split`, `cards`, `timeline`, `mockup`, `offer` e `people`. `visual` usa um ativo local em `{ src, alt }`, e `imagens` associa retratos aos itens de `people`. Cada entregável `P02` usa um ativo fornecido ou um mockup. Para `layout: "mockup"`, use `mockup: "documento"`, `"quadro"` ou `"tela"`, além de `copy.mockupTitulo` e `copy.mockupCampos`. O compositor identifica os mockups como ilustrativos.
+
+Informe `arte` por slide para compor fundo e retrato em camadas. `fundo` e `recorte` recebem ativos locais em `{ src, alt }`. `motivo` admite `arcos`, `grade` e `eixo`. `variante` aplica a composição de `retrato`, `comparativo`, `colunas`, `lista`, `pilares`, `etapa` ou `condicoes`. Use `etapa` de 1 a 5 para indicar a posição no método. Nos mockups, `objeto` diferencia `parecer`, `peticao`, `precedentes`, `memorial` e `painel`. Os textos permanecem renderizados no HTML para a conferência da copy e os ativos entram na assinatura da revisão.
+
+Para um mockup 3D, informe `arte.cena3d.imagem` e `arte.cena3d.superficie` com os quatro cantos normalizados entre 0 e 1, a partir do topo esquerdo e em sentido horário. O compositor aplica `copy.mockupTitulo` e `copy.mockupCampos` diretamente à folha ou tela. Na falta de uma amostra fornecida, escreva um caso fictício plausível com base no negócio e preencha os artefatos de trabalho. O mockup é identificado como exemplo fictício.
+
+Para a entrega autônoma, prepare o roteiro editorial completo sem `--draft` e execute `pnpm engine deliver --run runs/roteiro --out runs/entrega`. A engine exige `roteiroEditorial.quadroComercial`, com `modo` (`documentado` ou `simulado`), `itens` em `{ nome, centavos }`, `tabela` e `naReuniao` em centavos e `hipotesePercentual`. Use `pagamentoTabela` em `{ entrada, parcelas, valorParcela }` quando houver parcelamento. A sequência é A01 → A02 → A03 (`pricing-table`) → A04 → F01 → F02 em duas ou três etapas → F03 (`rate-compare`). A engine cruza os itens com os títulos dos entregáveis, confere a soma, o parcelamento e a diferença de preços e exige que um cenário simulado esteja identificado nos slides comerciais.
+
+Para usar o gabarito comparativo do Full Stack, informe `arte.referencia: "full-stack"` em A03, A04, F01, F02 e F03. A03 usa lista com linhas de guia e total destacado no rodapé. F01 coloca preço e forma de pagamento à esquerda e entregas à direita. F02 usa três telas com `arte.etapa` 1, 2 e 3 para revelar os custos e o desconto. F03 compara o preço regular e a condição aceleradora em dois painéis contrastantes. Todos os slides do gabarito usam as cores e fontes de `briefing.marca.theme` do cliente. Use `copy.parcela` e `copy.entrada` em F01 e F03 se a tabela tiver parcelamento. A engine confere a concordância entre os dois slides.
+
+Para uma oferta documentada em que a reserva integra o preço, use `quadroComercial: { modo: "documentado", tabela, reserva }` em centavos. Use A03 para listar os componentes do valor, A04 para o pacto, F01 para o total, F02 para as três etapas de agendamento e F03 para comparar total e reserva. O sistema calcula o saldo e confere os valores exibidos.
+
+Informe `briefing.marca.logoFundoClaro` com a versão oficial transparente para slides claros. Os demais slides usam `briefing.marca.logo`. Para a visão geral do método, use `layout: "method-wheel"` com os títulos em `copy.titulos`, as descrições em `copy.detalhes` e o tema central em `copy.centro`. Em uma tela de foco, use `arte.etapa` para destacar o setor e `copy.texto` para explicá-lo. Use `"method-flow"` para etapas com ícones ligados por setas. Em focos e fluxos, `visual` mostra uma cena, tela ou documento vinculado à explicação. Nos mockups de entrega, `arte.demonstracao: true` usa `arte.objeto`, uma cena em `visual` e quatro `copy.mockupCampos` para compor um artefato preenchido, marcado como exemplo fictício.
+
+Use `prepare --draft` e `preview` quando o material estiver pronto para revisão, mas houver divergência sobre a vigência de uma oferta. Toda moeda e todo percentual exibidos no roteiro editorial exigem valores correspondentes nos trechos de origem do próprio slide.
 
 O comando de composição direta `pnpm engine render --slides caminho/slides.json --out runs/meu-render` continua disponível para testes com slides já preparados. Para escolher o navegador, use `--browser` ou `ENGINE_CHROME`. Para escolher o Python, use `ENGINE_PYTHON`.
 

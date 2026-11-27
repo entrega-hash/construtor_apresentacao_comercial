@@ -3,6 +3,7 @@ import { E02, type E02Props } from "./archetypes/E02.js";
 import { P02, type P02Props } from "./archetypes/P02.js";
 import { F03, type F03Props } from "./archetypes/F03.js";
 import { CatalogArchetype, type CatalogSlide } from "./archetypes/CatalogArchetype.js";
+import { Editorial, type EditorialSlide } from "./archetypes/Editorial.js";
 import type { FontFace } from "./types.js";
 
 export { E02, P02, F03, CatalogArchetype };
@@ -12,6 +13,7 @@ export type { E02Props, P02Props, F03Props };
 export type { FontFace, SlideAsset, SlideTheme } from "./types.js";
 
 export type Slide =
+  | EditorialSlide
   | ({ archetype: "E02" } & E02Props)
   | ({ archetype: "P02" } & P02Props)
   | ({ archetype: "F03" } & F03Props)
@@ -43,6 +45,7 @@ export function renderSlides({ title, stylesheetHref, fonts = [], slides }: Rend
       <body>
         <main>
           {slides.map((slide, index) => {
+            if ("presentation" in slide) return <Editorial key={index} {...slide} />;
             switch (slide.archetype) {
               case "E02": return <E02 key={index} {...slide} />;
               case "P02": return <P02 key={index} {...slide} />;

@@ -20,15 +20,15 @@ def check_copy(page, copy, index):
                 raise ValueError(f"Slide {index}: campo de texto ausente no PDF ({key}).")
 
 
-def export_closer(output, notes):
-    with pymupdf.open() as pdf:
+def export_closer(output, notes, preview=False):
+    with pymupdf.open() as pdf, pymupdf.open(output / "apresentacao-leve.pdf") as slides:
         for note in notes:
             page = pdf.new_page(width=595, height=842)
             slide = note["slide"]
-            image = output / "slides" / f"{slide:03}.png"
-            page.insert_text((45, 58), "Roteiro do closer", fontsize=12)
+            title = "Roteiro do closer · Revisão interna" if preview else "Roteiro do closer"
+            page.insert_text((45, 58), title, fontsize=12)
             page.insert_text((45, 96), f"Slide {slide} / {note['block']}", fontsize=22, fontname="hebo")
-            page.insert_image(pymupdf.Rect(45, 120, 550, 405), filename=str(image))
+            page.show_pdf_page(pymupdf.Rect(45, 120, 550, 405), slides, slide - 1)
             text = [
                 "Objetivo", note["objetivo"], "",
                 "Ponto de apoio", note["pontoDeApoio"], "",
@@ -60,6 +60,13 @@ def rasterize(source_file: Path, output: Path, expected_count: int, checks=None)
                     raise ValueError(f"Página {index} com texto fora da área renderizada.")
             if checks:
                 check_copy(page, checks["copy"][index - 1], index)
+                if checks.get("preview"):
+                    mark = "REVISÃO INTERNA"
+                    width = pymupdf.get_text_length(mark, fontname="hebo", fontsize=9)
+                    x = page.rect.width - width - 24
+                    y = page.rect.height - 20
+                    page.draw_rect(pymupdf.Rect(x - 8, y - 12, x + width + 8, y + 5), color=None, fill=(0.16, 0.16, 0.16), overlay=True)
+                    page.insert_text((x, y), mark, fontsize=9, fontname="hebo", color=(1, 1, 1), overlay=True)
             png = page.get_pixmap(matrix=pymupdf.Matrix(3840 / page.rect.width, 2160 / page.rect.height), alpha=False)
             if (png.width, png.height) != (3840, 2160):
                 raise ValueError(f"Resolução inesperada na página {index}.")
@@ -75,7 +82,7 @@ def rasterize(source_file: Path, output: Path, expected_count: int, checks=None)
         high.save(output / "apresentacao.pdf", garbage=4, deflate=True)
         light.save(output / "apresentacao-leve.pdf", garbage=4, deflate=True)
     if checks:
-        export_closer(output, checks["notes"])
+        export_closer(output, checks["notes"], checks.get("preview", False))
         quality = {
             "slides": expected_count,
             "testes": ["proporção 16:9", "caixas de texto na página", "copy conferida no PDF antes de rasterizar", "resolução 4K e 1080p"],

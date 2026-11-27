@@ -26,11 +26,12 @@ const topics = [
   ["publico", /\b(?:público[- ]alvo|cliente ideal|para quem é|dores do cliente|cenário do mercado|ICP)\b/iu],
   ["metodo", /\b(?:metodologia própria|pilares da metodologia|nome do método|promessa do método)\b/iu],
   ["produto", /\b(?:entregáveis|benefício do entregável|definição do produto|nome do produto|programa de estruturação|o que é|acompanhamento personalizado)\b/iu],
-  ["precos", /\b(?:preço regular|preço especial|condição especial|valor protagonista|política comercial)\b/iu],
+  ["precos", /\b(?:preço regular|preço especial|condição especial|valor protagonista|política comercial|honorários|ticket|entrada|parcelas?)\b/iu],
   ["marca", /\b(?:paleta|tipografia|identidade visual|logotipo)\b/iu],
 ];
 
 const normalize = (value) => value.normalize("NFC").replace(/\s+/g, " ").trim();
+const moneyEvidence = /R\$\s*\d|\b\d[\d.,]*\s+mil\b/iu;
 
 function excerpts(text) {
   return text.split(/\r?\n\s*\r?\n/).flatMap((paragraph) => {
@@ -77,8 +78,9 @@ export function draftBriefing(documents, supplied = {}) {
         // PDF headings may separate words across lines or extract one uppercase letter at a time.
         const found = pattern.test(line) || (group === "publico" && /^cenáriodomercado$/iu.test(heading)) ||
           (group === "precos" && /^valor$/iu.test(line) && /^protagonista$/iu.test(next[0] ?? ""));
-        if (!found || (group === "precos" && !/R\$\s*\d/u.test(following))) continue;
-        const trecho = following.length <= 550 ? following : line;
+        if (!found) continue;
+        const trecho = group === "precos" && moneyEvidence.test(line) ? line : following.length <= 550 ? following : line;
+        if (group === "precos" && !moneyEvidence.test(trecho)) continue;
         addUnique(evidence[group], trecho, { documento: id, trecho });
       }
     }

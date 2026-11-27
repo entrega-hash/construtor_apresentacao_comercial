@@ -2,6 +2,7 @@ import { copyFileSync, constants, existsSync, mkdirSync, readFileSync, writeFile
 import { dirname, join, resolve } from "node:path";
 import { ingest, readJson, sha256 } from "./sources.mjs";
 import { applyCopyEdits, applySlideOrder, planCase } from "./briefing.mjs";
+import { planEditorial } from "./editorial.mjs";
 
 const json = (value) => JSON.stringify(value, null, 2) + "\n";
 const fileHash = (path) => sha256(readFileSync(path));
@@ -24,6 +25,7 @@ function formatReview(result, digest) {
   const first = result.deck.slides[0];
   return [
     `# Revisão · ${result.deck.title}`, "", `Digest desta versão \`${digest}\`.`, "",
+    ...(result.draft ? ["Prévia interna para revisão. Prepare uma nova execução com as condições confirmadas para aprovar.", ""] : []),
     "## Identidade visual", "", `- Marca · ${first.theme.brandName}`,
     `- Logo · ${first.assets.logo.src}`,
     ...(result.brandBoard ? [`- Brand Board · ${result.brandBoard}`] : []),
@@ -34,7 +36,7 @@ function formatReview(result, digest) {
   ].join("\n");
 }
 
-export function prepareCase(casePath, runPath) {
+export function prepareCase(casePath, runPath, { draft = false } = {}) {
   const input = resolve(casePath);
   const run = resolve(runPath);
   if (existsSync(run)) throw new Error("A execução já existe. Escolha outra pasta para a nova revisão.");
@@ -42,14 +44,20 @@ export function prepareCase(casePath, runPath) {
   const data = JSON.parse(caseBytes.toString("utf8").replace(/^\uFEFF/, ""));
   const base = dirname(input);
   const docs = ingest(data.documents, base);
-  const result = planCase(data.briefing, docs, base);
-  applyCopyEdits(result, data.edicoes);
-  applySlideOrder(result, data.ordem);
+  const editorial = data.roteiroEditorial != null;
+  const result = editorial ? planEditorial(data, docs, base) : planCase(data.briefing, docs, base, { draft });
+  if (draft) result.draft = true;
+  if (editorial) {
+    if (data.edicoes != null || data.ordem != null) result.missing.push("Edite o texto e a sequência diretamente no roteiro editorial.");
+  } else {
+    applyCopyEdits(result, data.edicoes);
+    applySlideOrder(result, data.ordem);
+  }
   const sourceRefs = docs.map(({ path, sha256 }) => ({ path, sha256 }));
   const assetPaths = result.missing.length ? [] : [
     ...(result.brandBoard ? [result.brandBoard] : []),
     ...result.deck.fonts.map((font) => font.src),
-    ...result.deck.slides.flatMap((slide) => Object.values(slide.assets).filter(Boolean).map((asset) => asset.src)),
+    ...result.deck.slides.flatMap((slide) => Object.values(slide.assets).flat().filter(Boolean).map((asset) => asset.src)),
   ];
   const assets = [...new Set(assetPaths)].map((path) => ({ path, sha256: fileHash(path) }));
   const snapshot = json({
@@ -83,9 +91,28 @@ function loadReady(run) {
   return { digest, snapshot };
 }
 
+function assertFinal(snapshot) {
+  if (snapshot.draft) throw new Error("A prévia interna não pode ser aprovada nem publicada. Prepare uma nova execução sem --draft.");
+}
+
+export function reviewedRun(runPath) {
+  return loadReady(resolve(runPath)).snapshot;
+}
+
+export function deliveryRun(runPath) {
+  const snapshot = reviewedRun(runPath);
+  assertFinal(snapshot);
+  if (!snapshot.deck.slides.every((slide) => slide.presentation === "editorial")) {
+    throw new Error("A entrega direta requer um roteiro editorial completo.");
+  }
+  if (!snapshot.commercialFramework) throw new Error("A entrega direta requer a sequência completa de ancoragem, preço de tabela, justificativa e fechamento.");
+  return snapshot;
+}
+
 export function approveRun(runPath, digest, operator) {
   const run = resolve(runPath);
   const current = loadReady(run);
+  assertFinal(current.snapshot);
   if (digest !== current.digest) throw new Error("O hash informado não corresponde à revisão atual.");
   if (!operator?.trim()) throw new Error("Informe o operador com --by.");
   const approvalFile = join(run, "aprovacao.json");
@@ -100,6 +127,7 @@ export function approveRun(runPath, digest, operator) {
 export function approvedRun(runPath) {
   const run = resolve(runPath);
   const current = loadReady(run);
+  assertFinal(current.snapshot);
   const file = join(run, "aprovacao.json");
   if (!existsSync(file) || readJson(file).digest !== current.digest) {
     throw new Error("Exporte apenas depois de aprovar a revisão com pnpm engine approve.");
@@ -112,12 +140,12 @@ export function closerNotes(snapshot) {
   const counts = Object.fromEntries(Object.keys(budget).map((block) =>
     [block, snapshot.plan.filter((item) => item.block === block).length]));
   return snapshot.plan.map((item, index) => {
-    const { slide, block, objective, pact } = item;
+    const { slide, block, objective, pact, fala } = item;
     const { copy } = snapshot.deck.slides[index];
     const key = Object.keys(copy).find((field) => typeof copy[field] === "string");
     return {
       slide, block, objetivo: objective,
-      pontoDeApoio: (copy.beneficio ?? copy.promessa ?? copy.definicao ?? copy["preco-especial"] ?? copy[key]) ?? "",
+      pontoDeApoio: (fala ?? copy.beneficio ?? copy.promessa ?? copy.definicao ?? copy["preco-especial"] ?? copy[key]) ?? "",
       pacto: pact ?? "", segundos: Math.round(budget[block] / counts[block]),
     };
   });
@@ -129,6 +157,7 @@ export function exportNotes(snapshot, output) {
       ...(pacto ? ["", `Pacto · ${pacto}`] : []), ""]);
   writeFileSync(join(output, "roteiro-do-closer.md"), ["# Roteiro do closer", "", ...notes].join("\n"), { flag: "wx" });
   writeFileSync(join(output, "pendencias.md"), ["# Pendências e observações", "", ...snapshot.warnings.map((item) => `- ${item}`), ""].join("\n"), { flag: "wx" });
-  writeFileSync(join(output, "deck.json"), json({ version: 1, ...snapshot.deck, plan: snapshot.plan, quality: "qa.json" }), { flag: "wx" });
+  writeFileSync(join(output, "deck.json"), json({ version: 1, ...snapshot.deck, plan: snapshot.plan, quality: "qa.json",
+    ...(snapshot.draft ? { draft: true } : {}) }), { flag: "wx" });
   if (snapshot.brandBoard) copyFileSync(snapshot.brandBoard, join(output, "brand-board.pdf"), constants.COPYFILE_EXCL);
 }

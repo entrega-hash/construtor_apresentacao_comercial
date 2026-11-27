@@ -1,12 +1,12 @@
 # Identidade visual e composição
 
-A apresentação usa a marca da empresa vendedora. As referências da Fase 1 dão parâmetros de hierarquia, ritmo e acabamento. A engine aplica a marca aprovada a todos os templates.
+A apresentação usa a marca da empresa vendedora. As referências da Fase 1 dão parâmetros de hierarquia, ritmo e acabamento. A engine aplica a marca aprovada a todos os templates. Na ancoragem, no preço de tabela e no comparativo da condição especial, preserve a função, a ordem e a hierarquia demonstradas no exemplar. Desenhe os slides e produza os ativos para a oferta e para a marca da vendedora.
 
 ## Dos insumos ao Brand Kit
 
 | Domínio | Origem e resultado |
 |---|---|
-| Logotipos | Parta do vetor original quando disponível. Preserve proporção e área de proteção. Prepare as versões oficiais aplicáveis a fundo claro, escuro, monocromático, símbolo e marca d'água. Registre usos proibidos, tamanho mínimo e origem. |
+| Logotipos | Parta do vetor original quando disponível. Preserve proporção e área de proteção. Prepare as versões oficiais com transparência aplicáveis a fundo claro, escuro, monocromático, símbolo e marca d'água. Confira a aplicação em cada fundo real do deck. Registre usos proibidos, tamanho mínimo e origem. |
 | Cores | Extraia paleta oficial do manual. Atribua os papéis `bg`, `bgAlt`, `accent`, `accentAlt`, `text`, `textMuted`, `price`, `danger` e `success`. Valide o contraste dos pares usados. Registre tons derivados e propostas no Brand Board. |
 | Tipografia | Use famílias e pesos oficiais de título, corpo e números. Carregue arquivos de fonte no render. Registre família desejada, substituta e motivo quando a oficial faltar. Defina escala de título, subtítulo, corpo, número e legenda. |
 | Grafismos | Reuse formas e texturas autorizadas pela marca. Registre a origem e marque como proposta o grafismo derivado de uma identidade fraca. |
@@ -20,10 +20,14 @@ Armazene o Brand Kit por empresa com suas origens. Ajustes de um deck ficam em `
 
 ## Layout dos slides
 
+- Defina direção de arte e linguagens de imagem e composição a partir da empresa e da oferta. Verifique a procedência de fundos, fotos, ilustrações, mockups e slides. Exclua do deck peças produzidas para outros clientes. A biblioteca de referências informa o script, o framework e os critérios de design.
+
 - Use canvas 1920×1080 em CSS e render final 3840×2160. A apresentação leve usa 1920×1080. Trabalhe em 16:9 nos dois casos.
 - Use a variante da ficha do arquétipo e aplique os tokens do Brand Kit. O template recebe copy, assets, tema e variante. Margens e áreas seguras são regras do template.
 - Em cada slide, deixe a informação de maior peso reconhecível pela hierarquia. Use espaço livre ao redor de títulos, números e comparações. Oriente texto e provas na direção de leitura.
+- Ilustre a relação entre as partes do método. Use uma mandala ou roda para frentes conectadas e um fluxo com setas para dependências sequenciais. Na tela de foco, destaque o setor correspondente na mesma mandala e mostre o que a etapa produz ou como ela acontece. Combine a explicação do slide e a fala do closer com elementos visíveis na cena, tela ou documento.
 - Em séries como hub/pilar ou tabela de construção progressiva, preserve alinhamento e estrutura para que a mudança seja visível. Entre funções diferentes, alterne layout conforme a evidência e o ritmo.
+- Em cada entrega, monte um exemplo preenchido no formato adequado ao uso real. Uma matriz mostra as comparações, um caderno divide as informações em seções e um painel mostra histórico e providências. Identifique conteúdo fictício como ilustrativo.
 - Prepare fundos reutilizáveis por bloco. Mantenha contraste da copy e coerência entre slides mesmo quando a variante muda. Fotos reais e prints precisam permanecer reconhecíveis e com conteúdo relevante legível.
 - Renderize texto em HTML/CSS no modo híbrido. Na composição, teste quebra e tamanho mínimo definidos pelo template. Se o conteúdo exceder a área, devolva para edição ou escolha outra variante.
 - Modo B é opcional para até oito palavras e sem números de preço. Compare a leitura do PNG com a copy exata e volte ao modo híbrido quando houver divergência. O HTML de composição só serve para renderização.
