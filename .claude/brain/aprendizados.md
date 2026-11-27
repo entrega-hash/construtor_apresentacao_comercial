@@ -1,5 +1,7 @@
 # Aprendizados
 
+- 2026-11-27 · Galvão & Silva e Retoma 40+ mostraram que a comparação com o exemplar precisa checar o beat comercial e a hierarquia. O visual precisa ser avaliado com a identidade da empresa e a origem de cada peça. Inspecione o PDF final e confira a relação entre imagem, copy e fala. A engine confere estrutura, proveniência textual e matemática e o orquestrador cobre o julgamento visual.
+
 - 2026-11-26 · Conectores MCP: servidor adicionado com `claude mcp add` só aparece em sessão nova (ou após Reload Window); o `claude` não está no PATH, usar o executável da extensão do VS Code.
 - 2026-11-26 · Referências: os .pptx têm muito visual em imagem de fundo/layout; extração por python-pptx não basta para analisar design, é preciso renderizar os slides.
 - 2026-11-26 · Referências: o deck Full Stack empilha vários produtos como downsell; não é modelo de "um pitch com vários produtos".

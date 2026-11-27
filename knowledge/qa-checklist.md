@@ -1,18 +1,18 @@
 # Checklist de qualidade
 
-O QA compara roteiro, copy, briefing e marca com o resultado por slide e no deck. O relatório guarda o teste, o resultado e a evidência. Use o checkpoint para decidir propostas e lacunas antes de gerar o deck inteiro.
+O QA compara roteiro, copy, briefing e marca com o resultado por slide e no deck. O relatório guarda o teste, o resultado e a evidência. No fluxo autônomo, aplique os gates internamente e corrija o que reprovar antes de exportar. No fluxo assistido, use o checkpoint solicitado.
 
-## Antes de aprovar o roteiro
+## Antes de compor o deck
 
 | Verificação | Resultado esperado |
 |---|---|
-| Insumos mínimos | Produto, entregáveis, regular e condição especial com pagamento, bio, três provas, público e identidade passam pelo [gate do framework](framework.md). |
+| Insumos mínimos | Produto, entregáveis, modalidade comercial, autoridade, público, identidade e melhor evidência rastreável passam pelo [gate do framework](framework.md). |
 | Escopo e ordem | O pitch principal tem seis blocos em ordem. Cada oferta alternativa vem depois de F03 e tem escopo e preço próprios. |
 | Roteiro e copy | Objetivo por slide, código disponível para geração, variante válida, fatos referenciados, campos dentro da ficha e pactos registrados nas notas. |
 | Números | Origem e cálculo para cada fato quantitativo. Preços e parcelas correspondem à versão da oferta. Desconto e totais conferidos na mesma base. |
-| Propostas e faltas | Rótulos em método ou ancoragem propostos e placeholders visíveis para ativos em falta. Relatório indica o que depende do operador e o slide afetado. |
+| Propostas e faltas | Premissas comerciais de teste têm autorização e rótulo nos slides afetados. Amostras fictícias estão identificadas. Ativos provisórios ficam na revisão interna. |
 | Marca | Brand Board com amostras E02, P02 e F03. Inferências, fontes substitutas e grafismos propostos aparecem para revisão. |
-| Autorização | Operador aprova storyboard, copy e Brand Board da versão que seguirá para direção de arte e geração do deck. |
+| Autorização | A missão define produção autônoma ou fluxo assistido, limites de custo e permissões. Os checkpoints da produção autônoma são internos. |
 
 Faixas de slides, tempo projetado e razão 3,5×–6× entre total ancorado e preço de tabela são referências para revisão. Dados de oferta incoerentes, falta de insumo mínimo e prova fabricada exigem correção antes da aprovação.
 
@@ -27,6 +27,9 @@ Faixas de slides, tempo projetado e razão 3,5×–6× entre total ancorado e pr
 | Preços e cálculos | Revalidar origem, versão, moeda, total, entradas, parcelas e descontos. Revalidar a natureza hipotética ou projetada quando for o caso. |
 | Marca | Conferir cores aprovadas, fontes, versão de logo, tamanho, área de proteção e usos proibidos. Comparar visualmente com o Brand Board. |
 | Imagens | Comprovar origem de pessoas, prints, marcas e provas. Confirmar que as peças pertencem à empresa ou foram produzidas para a oferta atual. Verificar nitidez, artefatos, texto espúrio, recortes e adequação ao brief. |
+| Método e materialidade | O esquema explica relações entre etapas e cada imagem mostra uma ação, artefato ou tela que o closer pode indicar. |
+| Entregável | Cada P02 tem um visual preenchido e adequado à entrega. Confira as informações e seu rótulo, quando ilustrativas. |
+| Identidade e procedência | Compare com o Brand Board em fundo claro, escuro e sobre foto. Reprove qualquer placa de logo incompatível ou peça herdada de outra empresa. |
 | Função no pitch | Conferir que o slide cumpre seu objetivo, guia o olhar para a ideia principal e funciona na posição relativa aos vizinhos. |
 
 Corrija o slide e reexecute os testes afetados. Registre até três tentativas conforme o PRD. Se o problema persistir, mantenha `pending`, motivo e próxima ação. Cada imagem do PDF final precisa ter QA aprovado; resolva itens que impedem a exportação da sequência completa.
@@ -34,8 +37,9 @@ Corrija o slide e reexecute os testes afetados. Registre até três tentativas c
 ## No deck e na exportação
 
 - Confira a ordem de páginas, os seis blocos, a posição de cada alternativa, o tempo planejado e a presença de notas e pactos. Procure oscilações de hierarquia, paleta, legibilidade e acabamento entre slides vizinhos.
-- Cruze nomes, oferta, escopos, números e garantias repetidos. Se um slide foi regenerado, revalide os elementos relacionados antes de montar o PDF.
+- Cruze nomes, oferta, escopos, números e garantias repetidos. Confira ancoragem, pacto, tabela, justificativa e comparação nas telas e notas. Valide entrada, parcelas ou reserva e saldo conforme a modalidade. Se um slide foi regenerado, revalide os elementos relacionados antes de montar o PDF.
 - Verifique um slide por página em 16:9, 4K na versão alta e 1080p na leve, PNGs individuais, roteiro do closer, Relatório de Pendências, Brand Kit e Deck JSON. A ordem e o conteúdo visível do PDF leve devem coincidir com a versão alta.
+- Abra os PDFs exportados e confirme que todos os slides renderizados passaram na inspeção visual. Registre as evidências geradas e os limites das checagens automáticas.
 - Avalie de 1 a 5 aderência ao framework, autoridade, clareza do GAP, lógica do método, desejo pelo produto, ancoragem, fechamento, fidelidade à marca, qualidade visual, consistência e legibilidade. A meta de calibração é média ≥ 4,5. Erros de texto, preço, prova e marca seguem os testes próprios.
 
 [PRD Técnico, §§ 9–10 e 15](../docs/PRD-Tecnico.md) · [PRD Estrutural, § 14](../docs/PRD-Estrutural.md)

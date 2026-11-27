@@ -3,6 +3,8 @@
 > Versão 1.0 · 26/11/2026 · Status: rascunho para validação
 > Documento irmão: [PRD-Tecnico.md](PRD-Tecnico.md)
 
+> Atualização operacional · 27/11/2026. O checkpoint humano descrito neste PRD é parte do fluxo assistido. Para o agente de produção, valem o [protocolo autônomo](../knowledge/producao-autonoma.md) e os gates internos ali definidos.
+
 ---
 
 ## 1. Visão geral

@@ -19,17 +19,18 @@ Você **executa**, não lê. Juiz que roda alinha muito mais com o humano do que
 | Checagem | Evidência |
 |---|---|
 | 6 blocos na ordem, nenhum vazio | lista do storyboard |
-| Preços = preços recebidos; parcelas fecham; total ancorado = soma | saída da skill `qa-financeiro` |
-| Todo número do deck tem `sourceRefs` | relatório de proveniência |
+| Modalidade, fonte, rótulos e conta de preço, âncora, desconto ou reserva/saldo | saída da skill `qa-financeiro` e comparação das telas |
+| Fatos, números e imagens têm origem e pertencem à oferta atual | relatório de fatos e inventário de ativos por slide |
 | Transbordo, fonte mínima, área segura | log do Playwright |
 | Contraste WCAG | relatório por slide |
 | Cores ∈ paleta e fontes = Brand Kit; logo em versão oficial | relatório de marca |
-| Texto do Modo B lido = copy esperada | comparação por slide |
+| Texto controlável e, quando adotado, Modo B correspondem à copy esperada | comparação por slide |
+| PDF 4K, PDF leve e roteiro abrem e correspondem à sequência | contagem, proporção, resolução e checagem de arquivos |
 | Build e testes do código | saída dos comandos |
 
 ## Regras
 - Cada item: comando executado + artefato guardado em `evals/runs/<data>/` ou na pasta do run.
-- Item sem como executar → FAIL com motivo "não verificável", nunca PASS presumido.
+- Para cada item, informe se a evidência veio da engine, de inspeção do material renderizado ou de verificação complementar. Item obrigatório impossível de verificar fica bloqueado com motivo.
 
 ## Skills
 `gate-deterministico`, `qa-financeiro`, `stop-hook-gate` (quando quiser bloquear conclusão até passar).

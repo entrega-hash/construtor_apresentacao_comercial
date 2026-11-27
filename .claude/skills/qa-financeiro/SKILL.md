@@ -14,9 +14,8 @@ Skill interna do sistema de agentes (origem: pacote Homens de Preto, adaptada ao
 Ao disparar, percorra **todos** os itens; qualquer ✗ = REPROVADO até corrigir.
 
 ## 1. Origem dos valores (regra de produto)
-- [ ] Preço de tabela, condição especial e formas de pagamento vêm **exatamente** dos preços
-      recebidos (`precos.json` / `Briefing.pricing`). O agente **nunca** cria preço.
-- [ ] Valor de mercado de entregável sem origem está marcado **"PROPOSTA — APROVAR"**.
+- [ ] Oferta real usa valores, condição, razão e formas de pagamento documentados. Em revisão assistida, proposta sem confirmação fica marcada **PROPOSTA — APROVAR**.
+- [ ] Teste com premissa comercial fictícia tem autorização expressa e específica, premissas rastreáveis e rótulo **Simulação comercial** em cada tela afetada.
 - [ ] Todo valor exibido em slide tem proveniência rastreável (PRD Técnico §6, regra de proveniência).
 
 ## 2. Representação
@@ -27,9 +26,10 @@ Ao disparar, percorra **todos** os itens; qualquer ✗ = REPROVADO até corrigir
 ## 3. Coerência matemática (executar, não ler)
 - [ ] Parcelas × valor da parcela = total declarado (o centavo de resto tem dono definido).
 - [ ] Entrada + saldo parcelado = total.
+- [ ] Quando a oferta usa reserva abatida, reserva + saldo = total. A reserva aparece com seu rótulo e sua função no pagamento.
 - [ ] Desconto/condição especial: (tabela − especial) / tabela = % exibido, se houver %.
 - [ ] Preço riscado = preço de tabela recebido.
-- [ ] "Total recebido" = soma exata dos itens listados na tabela de ancoragem.
+- [ ] Total ancorado = soma exata dos itens listados. Revalide base e percentual da hipótese, diferença entre preços, justificativa e valores repetidos no roteiro.
 - [ ] Razão total ancorado / preço de tabela fora de 3,5×–6× → **alerta** (não bloqueia).
 - [ ] Downsell: os valores do produto alternativo não se misturam com os do principal.
 

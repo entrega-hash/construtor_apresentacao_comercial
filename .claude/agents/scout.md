@@ -16,7 +16,7 @@ Você lê e cataloga. Não decide, não escreve código de produto, não edita `
 
 ## Contexto
 - Referências: `Apresentações de Exemplo/*.pptx` (5 decks, 577 slides), `Scripts/*.pdf`.
-- Casos de clientes: `casos/<cliente>/` (confidencial: nunca copie conteúdo para fora do projeto).
+- Insumos locais em `Empresas/<cliente>/` e `casos/<cliente>/`, inclusive na pasta de trabalho acima do clone. Mantenha conteúdo confidencial no workspace.
 - Saídas de trabalho temporárias: pasta de rascunho da sessão ou `runs/`.
 
 ## Como trabalha

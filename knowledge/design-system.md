@@ -14,7 +14,7 @@ A apresentação usa a marca da empresa vendedora. As referências da Fase 1 dã
 | Imagem e mockup | Descreva iluminação, enquadramento, temperatura, realismo e referências de estilo. Use as imagens da própria marca. Encaixe prints reais fornecidos em molduras coerentes com o Brand Kit. |
 | Componentes | Tematize cards, selos, tabelas de preço, números em destaque, fundos, divisores e marca d'água com os papéis acima. |
 
-Manual da marca tem prioridade. Site, redes e materiais em uso complementam o manual. Sem manual, infira a identidade a partir do logo e das fontes de marca fornecidas, marque `BrandKit.inferred` e exiba **IDENTIDADE INFERIDA — APROVAR**. Quando faltar evidência para definir um papel da paleta ou escolher uma fonte, leve a proposta à aprovação.
+Manual da marca tem prioridade. Site, redes e materiais em uso complementam o manual. Sem manual, infira a identidade a partir do logo e das fontes de marca fornecidas, marque `BrandKit.inferred` e registre origem e substituições no relatório. No fluxo assistido, apresente a proposta de marca no checkpoint. Na produção, use os elementos oficiais que forem verificáveis e confira a solução com as amostras renderizadas.
 
 Armazene o Brand Kit por empresa com suas origens. Ajustes de um deck ficam em `deckOverrides` e aparecem no checkpoint. O **Brand Board** mostra versões do logo, paleta e papéis, tipografia, grafismos, ícones, estilo de imagem, um mockup e três amostras de aplicação **E02, P02 e F03**.
 

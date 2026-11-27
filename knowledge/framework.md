@@ -1,13 +1,15 @@
 # Framework dos seis blocos
 
+Em produção autônoma, siga o [protocolo de produção](producao-autonoma.md) para gates internos, marca e entrega.
+
 O agente transforma o briefing de **uma empresa vendedora e um produto principal** em um roteiro de apresentação para o closer. Cada slide tem uma função comercial, fatos de origem e uma nota de fala. O diagnóstico SPIN, a negociação, o rito de pagamento e a indicação ficam com o closer.
 
 ## Antes do roteiro
 
-1. Identifique a vendedora, o público, o produto-alvo e a versão da oferta. Se houver duas versões conflitantes, peça ao operador que confirme qual vale.
-2. Confirme o mínimo do briefing. Exija produto e entregáveis, preço regular, condição especial e formas de pagamento, bio de ao menos uma autoridade, três provas distintas, público com dores principais e identidade visual. A identidade mínima exige logo da vendedora e manual ou fontes suficientes para inferi-la.
+1. Identifique a vendedora, o público, o produto-alvo e a versão da oferta. Resolva conflitos pela oferta vigente e sua fonte primária. Se a escolha estiver delegada, prefira uma oferta com termos consistentes. Consulte o operador quando a escolha de versão for indispensável e continuar ambígua.
+2. Confirme produto, público, entregáveis, modalidade de pagamento, autoridade e identidade. Confirme condição especial quando for parte da oferta e use a melhor prova rastreável disponível. A quantidade de provas acompanha os insumos. Trate a ausência de prova como lacuna.
 3. Para cada fato utilizado, leve as referências do briefing ao `SlidePlan.factRefs`. Fotos, depoimentos, logos de clientes, cases e prints devem vir dos insumos com origem identificável. Trate as referências da Fase 1 como exemplos de estrutura.
-4. Se o briefing não passa no mínimo, registre o bloqueio e faça perguntas objetivas ao operador. Se o mínimo foi atendido e falta um ativo específico, use placeholder visível, como **PRINT REAL DO ENTREGÁVEL**, e registre o item no Relatório de Pendências. Método e valores de ancoragem propostos seguem as regras a seguir.
+4. Resolva as lacunas operacionais durante a produção. Use prova alternativa verificável e crie demonstrações fictícias identificadas para entregáveis. Leve ao operador as lacunas essenciais que não podem ser resolvidas com as fontes e a autorização do caso. Registre-as no Relatório de Pendências.
 
 ## Sequência principal
 
@@ -19,17 +21,17 @@ As faixas orientam a estratégia. Ajuste a quantidade à complexidade e aos insu
 | **Cenário** | 5–10 | C01 apresenta as dores. C02 contrasta o cenário atual com o desejado quando o paralelo é claro. C03 acrescenta tendência com fonte. C04 e C05 mostram riscos e alternativas que o lead reconhece. C06 apresenta um caminho sem nomear a oferta. C07 ou C08 dão o gancho para o mecanismo. | Confirme se o panorama corresponde ao que o lead vive. |
 | **Método** | 8–25 | M01 nomeia o mecanismo. M02 mostra os pilares quando essa forma ajuda a leitura. Use M03 seguido de um a três M04 por pilar que pedir detalhamento. M05 representa processo sequencial. Use M06, M07 ou E06 quando o briefing sustentar comparação, simulação ou case. | Valide entendimento e peça ao lead que priorize as áreas mais relevantes. |
 | **Produto** | 12–30 | P01 apresenta a oferta, o ciclo e os quatro pontos quando sustentados. P02 dá um slide a cada entregável relevante. Apresente bônus em P04, jornada em P05 e comparativos de escopo em P06 conforme a oferta. Feche a exposição dos entregáveis com o diferencial mais desejável em P07. Depois, use P03 para recapitular o conjunto, P08 para garantia recebida e P09 para dúvidas. | Pergunte se o lead usaria a solução, qual a necessidade de 0 a 10 e se ela faria sentido antes de conversar sobre o preço. |
-| **Ancoragem** | 3–8 | Abra pela diferença entre valor e preço. Recapitule a mesma oferta com a [estratégia de ancoragem](anchoring.md) escolhida. Valores imputados a itens da oferta exigem aprovação. | Conclua a recapitulação e faça a ponte para o preço real. |
-| **Fechamento** | 4–10 | F01 apresenta preço regular. F02 prepara a justificativa aprovada. F03 apresenta condição especial. P08 explicita garantia quando aplicável. F05 assina a apresentação, se fizer sentido. | A negociação e a decisão seguem na fala do closer. Consulte as [regras de fechamento](closing.md). |
+| **Ancoragem** | 3–8 | Abra pela diferença entre valor e preço. Recapitule a mesma oferta com a [estratégia de ancoragem](anchoring.md) escolhida. Valores por item exigem origem ou simulação expressamente autorizada. | Conclua a recapitulação e faça a ponte para o preço real. |
+| **Fechamento** | 4–10 | F01 apresenta preço regular. F02 prepara a justificativa documentada ou as etapas da modalidade da oferta. F03 compara os termos aplicáveis. P08 explicita garantia quando aplicável. F05 assina a apresentação, se fizer sentido. | A negociação e a decisão seguem na fala do closer. Consulte as [regras de fechamento](closing.md). |
 
 ## Regras de construção
 
 - **Uma função por slide.** Escolha o arquétipo pelo efeito no pitch. Use o bloco da posição para provas reaproveitadas. Um resultado da própria vendedora pede E03, enquanto um cliente identificável com ações e resultado pede E06.
-- **Método verificável.** Se o negócio usa processos conhecidos, mas não os nomeou, proponha nome e pilares ligados a processos e entregáveis existentes. Marque **PROPOSTA — APROVAR**. Se faltar lógica suficiente para vincular um pilar a uma prática real, pergunte como aquilo funciona antes de apresentá-lo como método.
+- **Método verificável.** Se o negócio usa processos conhecidos, mas não os nomeou, nomeie descritivamente etapas ligadas a processos e entregáveis existentes. Registre a organização editorial nas suas fontes. Se faltar lógica suficiente para vincular um pilar a uma prática real, pergunte como aquilo funciona antes de apresentá-lo como método.
 - **Escopo organizado.** Vincule cada entregável a um identificador do briefing. Marque bônus e garantia conforme os termos recebidos. Determine quais itens do método são implementados pela oferta e quais são explicação do mecanismo.
 - **Um produto por pitch.** O principal percorre os seis blocos. Uma oferta alternativa só entra depois de F03 e quando produto, escopo e preços próprios foram recebidos. F04 abre a alternativa, seguida de escopo, mini-ancoragem e fechamento próprios. Uma nova condição para o mesmo produto continua no pitch de origem.
-- **Saída por slide.** Registre ordem, bloco, objetivo, arquétipo, variante, fatos e modo de render no `SlidePlan`. Escreva os campos da ficha e as notas do closer em `SlideCopy`. A ordem da entrega segue a do storyboard aprovado.
-- **Checkpoint obrigatório.** O operador aprova roteiro, copy e Brand Board antes da geração visual do deck completo. O material de revisão mostra pendências, propostas e as origens de preços e provas.
+- **Saída por slide.** Registre ordem, bloco, objetivo, arquétipo, variante, fatos e modo de render no `SlidePlan`. Escreva os campos da ficha e as notas do closer em `SlideCopy`. A ordem da entrega segue a do storyboard conferido. Inclua por slide o elemento visual que sustenta a copy e a fala.
+- **Checkpoint conforme o modo.** No fluxo assistido, encaminhe a revisão prevista. Na produção autônoma, confira roteiro, copy e Brand Board internamente e siga até o PDF final. A revisão registra pendências e origem de preços e provas.
 
 ## Pactos nas notas do closer
 

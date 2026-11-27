@@ -1,6 +1,6 @@
 # CLI local da Engine
 
-A Fase 4 tem um fluxo local para preparar, revisar, aprovar e exportar um caso. Use Chrome ou Edge e Python com PyMuPDF.
+O fluxo assistido local prepara, revisa, aprova e exporta um caso. Para produção editorial até PDF, siga o [protocolo de produção autônoma](../../knowledge/producao-autonoma.md) e a rota `prepare` → `deliver`. Use Chrome ou Edge e Python com PyMuPDF.
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -75,7 +75,7 @@ Para um mockup 3D, informe `arte.cena3d.imagem` e `arte.cena3d.superficie` com o
 
 Para a entrega autônoma, prepare o roteiro editorial completo sem `--draft` e execute `pnpm engine deliver --run runs/roteiro --out runs/entrega`. A engine exige `roteiroEditorial.quadroComercial`, com `modo` (`documentado` ou `simulado`), `itens` em `{ nome, centavos }`, `tabela` e `naReuniao` em centavos e `hipotesePercentual`. Use `pagamentoTabela` em `{ entrada, parcelas, valorParcela }` quando houver parcelamento. A sequência é A01 → A02 → A03 (`pricing-table`) → A04 → F01 → F02 em duas ou três etapas → F03 (`rate-compare`). A engine cruza os itens com os títulos dos entregáveis, confere a soma, o parcelamento e a diferença de preços e exige que um cenário simulado esteja identificado nos slides comerciais.
 
-Para usar o gabarito comparativo do Full Stack, informe `arte.referencia: "full-stack"` em A03, A04, F01, F02 e F03. A03 usa lista com linhas de guia e total destacado no rodapé. F01 coloca preço e forma de pagamento à esquerda e entregas à direita. F02 usa três telas com `arte.etapa` 1, 2 e 3 para revelar os custos e o desconto. F03 compara o preço regular e a condição aceleradora em dois painéis contrastantes. Todos os slides do gabarito usam as cores e fontes de `briefing.marca.theme` do cliente. Use `copy.parcela` e `copy.entrada` em F01 e F03 se a tabela tiver parcelamento. A engine confere a concordância entre os dois slides.
+Quando a direção de arte usar a estrutura comercial Full Stack como base, informe `arte.referencia: "full-stack"` em A03, A04, F01, F02 e F03. A03 usa lista com linhas de guia e total destacado no rodapé. F01 coloca preço e forma de pagamento à esquerda e entregas à direita. F02 usa três telas com `arte.etapa` 1, 2 e 3 para revelar os custos e o desconto. F03 compara o preço regular e a condição aceleradora em dois painéis contrastantes. Todos os slides do gabarito usam as cores e fontes de `briefing.marca.theme` do cliente. Use `copy.parcela` e `copy.entrada` em F01 e F03 se a tabela tiver parcelamento. A engine confere a concordância entre os dois slides.
 
 Para uma oferta documentada em que a reserva integra o preço, use `quadroComercial: { modo: "documentado", tabela, reserva }` em centavos. Use A03 para listar os componentes do valor, A04 para o pacto, F01 para o total, F02 para as três etapas de agendamento e F03 para comparar total e reserva. O sistema calcula o saldo e confere os valores exibidos.
 

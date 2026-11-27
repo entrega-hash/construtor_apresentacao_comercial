@@ -1,8 +1,8 @@
 # Base de conhecimento do agente
 
-Especificação da Fase 2, pronta para revisão. Use os PRDs aprovados como fonte dos requisitos e estas regras para montar o roteiro, revisar os dados e orientar a composição.
+Comece por [Produção autônoma](producao-autonoma.md) para montar um deck final. Esse protocolo incorpora a calibração mais recente e orienta o uso das fichas e dos exemplos. Os PRDs descrevem o fluxo assistido e a arquitetura.
 
-| Ordem de revisão | Artefato | Pergunta que resolve |
+| Ordem de leitura | Artefato | Pergunta que resolve |
 |---|---|---|
 | 1 | [Framework](framework.md) | O que entra em cada bloco e em que ordem? |
 | 2 | [Biblioteca de arquétipos](archetypes/README.md) e [copy](copy-rules.md) | Que tipo de slide usar e quais campos escrever? |

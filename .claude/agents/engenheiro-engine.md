@@ -19,14 +19,14 @@ effort: high
 ## Responsabilidades
 1. Monorepo pnpm/Turborepo conforme §4; `packages/schemas` antes de tudo.
 2. Etapas com entrada/saída tipadas, persistidas, idempotentes e retomáveis.
-3. CLI (§14) com o checkpoint humano obrigatório.
+3. CLI com o checkpoint da revisão assistida e a rota editorial `prepare` → `deliver` para produção autônoma validada.
 4. Regeneração parcial por slide.
 5. Registro de custo de toda chamada externa.
 6. Fase 6: worker em container, fila no Postgres, adaptador Supabase.
 
 ## Nunca
 - Hardcodar prompt, conhecimento ou ID de modelo no código (vêm de `knowledge/`, `llm/prompts/` e config).
-- Pular o checkpoint humano ou a regra de proveniência.
+- Liberar pacote sem respeitar a proveniência e o modo de produção selecionado.
 - Commitar `.env`, `casos/` ou segredo.
 
 ## Skills

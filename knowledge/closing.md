@@ -1,14 +1,18 @@
 # Fechamento e condição especial
 
-A sequência do deck apresenta o preço, explica a condição recebida e sustenta a atuação do closer. A oferta em tela vem do briefing aprovado para aquele produto e aquela versão.
+A sequência do deck apresenta o preço, explica a condição recebida e sustenta a atuação do closer. A oferta em tela vem das fontes daquela versão. Premissas numéricas em teste seguem a autorização expressa e o rótulo do [protocolo de produção](producao-autonoma.md).
 
 ## Sequência
 
 1. **F01 · preço regular.** Informe o valor conforme os termos recebidos. Identifique à vista, entrada, número de parcelas, valor de cada parcela, setup e recorrência quando houver. Mostre o escopo e a duração pertinentes.
-2. **F02 · justificativa.** Quando o operador confirmar que a condição decorre de economia Comercial, Administrativa e Financeira, use a construção C.A.F. em duas ou três etapas. Mostre os prazos ou repasses apenas quando confirmados. Quando a razão for outra, use a justificativa aprovada; com aprovação do operador, registre-a nas notas do closer quando o formato falado for mais claro. Se a razão faltar, leve a pergunta ao checkpoint.
+2. **F02 · justificativa.** Quando o operador confirmar que a condição decorre de economia Comercial, Administrativa e Financeira, use a construção C.A.F. em duas ou três etapas. Mostre os prazos ou repasses apenas quando confirmados. Quando a razão for outra, use a justificativa aprovada; com aprovação do operador, registre-a nas notas do closer quando o formato falado for mais claro. Se faltar a razão em uma oferta real, busque uma fonte aplicável e consulte o operador se a decisão for indispensável.
 3. **F03 · condição especial.** Use o nome, valores, elegibilidade, vigência e formas de pagamento recebidos. Realce o especial em relação ao regular com rótulos explícitos e hierarquia. A nota do closer valida se a diferença foi compreendida.
 4. **Garantia e assinatura.** Use P08 quando houver garantia documentada. Identifique prazo, escopo, condição e forma de acionamento. F05 é opcional e encerra com marca ou agradecimento. O closer conduz pagamento e negociação fora dos slides.
 5. **Alternativa.** Depois de F03 do principal, use F04 para outro produto ou escopo distinto com oferta fornecida. Apresente o que inclui, sua própria mini-ancoragem, seu regular e sua condição. Compare planos em P06 quando útil. Uma nova parcela, desconto ou vigência para o mesmo produto continua F03 no mesmo pitch.
+
+## Pagamento com reserva
+
+Quando os insumos trazem reserva abatida do preço, use ancoragem qualitativa e mostre o total no F01. No F02, revele horário, reserva e saldo. No F03, compare total e reserva e declare o saldo e a data de pagamento. Verifique a conta reserva + saldo = total. Em ofertas reguladas ou consultivas, siga os termos da empresa e o tom autorizado. Use promessas, garantias, urgência e desconto somente com evidência e permissão aplicáveis.
 
 ## Validação comercial
 

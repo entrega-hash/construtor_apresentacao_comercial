@@ -8,15 +8,15 @@ Escreva em português do Brasil, com tom consultivo, direto e compatível com a 
 - Prefira listas de até seis a oito bullets, com até doze palavras por bullet. Use o limite mais restritivo da ficha do arquétipo. Quando o texto exceder a ficha, corte repetição ou distribua ideias em slides distintos.
 - Escreva entregáveis pelo benefício verificável. Depois diga como o cliente recebe, com frequência, formato ou materialidade quando disponíveis.
 - Preserve termos e dores usados pelo público no briefing. Corte expressões vagas como “revolucione” e adjetivos sem lastro.
-- Para cases, use **ESTUDO DE CASO #N**, identificação autorizada, segmento, resultado e prazo quando sustentados, e duas ou três ações ligadas ao método conforme a evidência. Se faltar prova visual, marque o placeholder. Se faltar o próprio resultado, use outra prova ou registre a lacuna.
+- Para cases, use **ESTUDO DE CASO #N**, identificação autorizada, segmento, resultado e prazo quando sustentados, e duas ou três ações ligadas ao método conforme a evidência. Se faltar imagem ou resultado demonstrável, use outra prova verificável ou registre a lacuna.
 - Mantenha cifras, nomes, acentos, unidades, denominadores e períodos exatos. Apresente valores em reais no padrão brasileiro. Explique no próprio slide quando um resultado for projeção ou hipótese.
 - Valores numéricos derivados exigem fatos de origem e fórmula rastreável. Rótulos de sequência, como 1–2–3, são elementos editoriais. Preços e condições comerciais seguem os termos recebidos.
 - Separe o conteúdo aprovado em `SlideCopy.fields`; use somente campos válidos para a ficha escolhida. A direção visual usa a mesma copy como referência. Preserve títulos, legendas, cifras e chamadas em HTML no modo híbrido.
-- Escreva **PROPOSTA — APROVAR** junto ao item proposto quando o método ou valor de ancoragem depender da aprovação. Nos insumos faltantes, descreva a função do ativo no placeholder e registre o slide no Relatório de Pendências.
+- Use **PROPOSTA — APROVAR** no material de revisão quando a decisão depender do operador. No deck final, identifique exemplos fictícios e condições simuladas de testes autorizados. Registre a lacuna e a decisão no Relatório de Pendências.
 
 ## Estrutura das notas
 
-Use `closerNotes.talk` para o que o closer pode dizer em linguagem natural. Em `pact`, inclua uma pergunta específica que prepare a passagem. Use `timeSec` para prever fala e pausas. Preencha `objectionPrevented` quando a peça responde a uma objeção identificada no briefing. Mantenha a nota consistente com a mesma origem de fatos dos slides.
+Use `closerNotes.talk` para o que o closer pode dizer em linguagem natural. Em `pact`, inclua uma pergunta específica que prepare a passagem. Use `timeSec` para prever fala e pausas. Preencha `objectionPrevented` quando a peça responde a uma objeção identificada no briefing. Mantenha a nota consistente com a mesma origem de fatos dos slides. No Método e no Produto, indique o elemento concreto que o closer pode apontar enquanto fala.
 
 | Quando | Forma recomendada |
 |---|---|

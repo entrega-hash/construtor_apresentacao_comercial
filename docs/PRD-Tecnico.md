@@ -4,6 +4,8 @@
 > Documento irmão: [PRD-Estrutural.md](PRD-Estrutural.md) (leia primeiro — define O QUE; este define COMO)
 > Público: LLM desenvolvedora (no-code/low-code) e desenvolvedores humanos. Siga as decisões aqui; não troque stack sem registrar um ADR (seção 16).
 
+> Atualização operacional · 27/11/2026. O checkpoint humano descrito neste PRD é parte do fluxo assistido. A produção editorial autônoma usa o [protocolo atual](../knowledge/producao-autonoma.md) e a [rota direta da CLI](../packages/engine/README.md#roteiro-comercial-editorial).
+
 ---
 
 ## 1. Resumo da arquitetura

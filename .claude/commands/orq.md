@@ -1,17 +1,13 @@
 ---
-description: "🕶️ Homens de Preto — falar direto com o orquestrador (tech lead/arquiteto-chefe). Uso: /orq <seu pedido>"
+description: "Aciona o orquestrador e executa a missão no Construtor de Apresentações Comerciais."
 ---
 
-# 🕶️ /orq — Orquestrador dos Agentes Homens de Preto (MIB)
+# /orq
 
-Delegue ao subagent **orquestrador** (definido em `.claude/agents/orquestrador.md`),
-usando a tool Agent/Task, o pedido abaixo. O orquestrador é o comandante dos **Agentes
-Homens de Preto**: ele ingere o pedido (mesmo falado/solto/Wispr — skill `semantic-briefing`),
-decide topologia (agente único · loop L0–L4 · agent-team), delega com briefing destilado,
-cobra os gates (auto-revisão → qa-qualidade → qa-deterministico) e registra na memória viva
-do projeto ao fim. Repasse ao responsável a resposta dele — plano, roteamento, riscos e DoD —
-**sem reexecutar** o trabalho por conta própria.
+Use [o agente orquestrador](../agents/orquestrador.md) para interpretar e executar o pedido abaixo. Acione a ferramenta de agente, quando disponível e autorizada. Quando o ambiente não oferecer essa ferramenta, assuma o papel do orquestrador e execute o fluxo diretamente.
 
-Pedido:
+Em uma missão de produção, siga [o protocolo de produção autônoma](../../knowledge/producao-autonoma.md) e responda com a apresentação exportada, o roteiro e a verificação. Em um pedido de planejamento, devolva o plano solicitado. Encaminhe ao usuário apenas decisões indispensáveis e o resultado que ele pediu.
+
+## Pedido
 
 $ARGUMENTS
