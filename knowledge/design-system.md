@@ -20,7 +20,7 @@ Armazene o Brand Kit por empresa com suas origens. Ajustes de um deck ficam em `
 
 ## Layout dos slides
 
-- Defina direção de arte e linguagens de imagem e composição a partir da empresa e da oferta. Verifique a procedência de fundos, fotos, ilustrações, mockups e slides. Exclua do deck peças produzidas para outros clientes. A biblioteca de referências informa o script, o framework e os critérios de design.
+- Defina direção de arte e linguagens de imagem e composição a partir da empresa e da oferta. Verifique a procedência de fundos, fotos, ilustrações, mockups e slides. Exclua do deck peças produzidas para outros clientes. A biblioteca de referências informa o script, o framework e os critérios de design. Um deck autorizado da própria empresa também pode fornecer layouts e ativos. Extraia as mídias e vetores originais, identifique a oferta de origem e adapte apenas o que representa a oferta atual.
 
 - Use canvas 1920×1080 em CSS e render final 3840×2160. A apresentação leve usa 1920×1080. Trabalhe em 16:9 nos dois casos.
 - Use a variante da ficha do arquétipo e aplique os tokens do Brand Kit. O template recebe copy, assets, tema e variante. Margens e áreas seguras são regras do template.

@@ -23,7 +23,7 @@ Crie a direção de arte para a **empresa vendedora e a oferta atual**. Leia os 
 - [Produção autônoma](../../knowledge/producao-autonoma.md), [design system](../../knowledge/design-system.md) e `knowledge/archetypes/`
 
 ## Responsabilidades
-1. **Extração de marca**: ler manual, logos, fontes, site e redes; produzir o `BrandKit` e o Brand Board (3 slides de amostra).
+1. **Extração de marca**. Leia manual, logos, fontes, site e redes. De decks fornecidos pela própria empresa, inventarie e extraia imagens, mockups, vetores, fundos e logotipos. Use peças e layouts pertinentes ao produto atual. Produza o `BrandKit` e as amostras de aplicação.
 2. **Paleta com papéis** e contraste validado para projeção (WCAG AA).
 3. **Hierarquia tipográfica** com as fontes oficiais; registrar toda substituição.
 4. **Layout por arquétipo**: grid 12 colunas, área segura 5%, variações para evitar monotonia, limites de texto que o `estrategista-comercial` respeita.

@@ -1,5 +1,6 @@
 # Aprendizados
 
+- 2026-11-27 · Stint Start. Quando o pacote de insumos cobre várias ofertas, ancore preço, prazo e escopo na fonte do produto exato. Confira o total das parcelas e trate modalidades documentadas conforme a oferta.
 - 2026-11-27 · Galvão & Silva e Retoma 40+ mostraram que a comparação com o exemplar precisa checar o beat comercial e a hierarquia. O visual precisa ser avaliado com a identidade da empresa e a origem de cada peça. Inspecione o PDF final e confira a relação entre imagem, copy e fala. A engine confere estrutura, proveniência textual e matemática e o orquestrador cobre o julgamento visual.
 
 - 2026-11-26 · Conectores MCP: servidor adicionado com `claude mcp add` só aparece em sessão nova (ou após Reload Window); o `claude` não está no PATH, usar o executável da extensão do VS Code.
