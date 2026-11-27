@@ -1,0 +1,30 @@
+{
+  "versao": "1.0",
+  "codigo": "X02",
+  "nome": "Abertura de Reunião / Agenda",
+  "bloco_editorial": "FORA",
+  "funcao": "conduz a reunião, não o pitch (agenda, objetivo da call, regras, \"3 intenções\", boas-vindas ao lead).",
+  "sinais": "\"agenda\", \"objetivo desta reunião\", tópicos da call, nome do lead.",
+  "selecionavel_no_pitch": false,
+  "estado": "candidato-estrutural",
+  "copy": {
+    "objetivo": {
+      "max_caracteres": 85,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "itens": {
+      "max_caracteres": 63,
+      "min_itens": 0,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "agenda-em-lista",
+    "objetivo-e-pauta"
+  ],
+  "imagem": "Usar elementos simples. Preservar a função de condução de reunião.",
+  "contagem_classificacao_principal": 0,
+  "blocos_observados": [],
+  "referencias": []
+}

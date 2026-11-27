@@ -1,0 +1,48 @@
+{
+  "versao": "1.0",
+  "codigo": "X01",
+  "nome": "Divisor de Seção",
+  "bloco_editorial": "FORA",
+  "funcao": "separa blocos ou subseções e só anuncia o nome da seção.",
+  "sinais": "nome de bloco ou seção (\"Método\", \"Nossa empresa\", \"Parte 2\"); sem promessa, sem lista, sem dados.",
+  "selecionavel_no_pitch": false,
+  "estado": "candidato-estrutural",
+  "copy": {
+    "secao": {
+      "max_caracteres": 48,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "nome-da-secao-central"
+  ],
+  "imagem": "Usar marca ou fundo opcional. Preservar a função de transição.",
+  "contagem_classificacao_principal": 11,
+  "blocos_observados": [
+    "FORA"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s017",
+      "render_local": "referencias/render/apt/apt-s017.png",
+      "layout_observado": "titulo-esq+subtitulo+marca-dir",
+      "confianca": "media",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s002",
+      "render_local": "referencias/render/vx/vx-s002.png",
+      "layout_observado": "titulo+subtitulo-centro",
+      "confianca": "media",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s002",
+      "render_local": "referencias/render/fullstack/fullstack-s002.png",
+      "layout_observado": "logo-esq+grafismo-dir",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

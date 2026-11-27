@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "M04",
+  "nome": "Detalhe do Pilar",
+  "bloco_editorial": "METODO",
+  "funcao": "explica um pilar (como funciona, benefício, materialidade).",
+  "sinais": "vem depois de um M03; cabeçalho, rodapé ou título com o nome do pilar; lista, cards ou passos; print ou mockup do mecanismo.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome-do-pilar": {
+      "max_caracteres": 60,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "explicacao": {
+      "max_caracteres": 95,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "pontos": {
+      "max_caracteres": 83,
+      "min_itens": 0,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "lista-e-hero",
+    "exemplo-com-print"
+  ],
+  "imagem": "Usar diagramas ou artefato real quando comprovarem a execução do pilar.",
+  "contagem_classificacao_principal": 40,
+  "blocos_observados": [
+    "METODO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s030",
+      "render_local": "referencias/render/apt/apt-s030.png",
+      "layout_observado": "titulo-topo+lista-5-cards",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s023",
+      "render_local": "referencias/render/fsai/fsai-s023.png",
+      "layout_observado": "titulo+subtitulo-esq|mockup-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s021",
+      "render_local": "referencias/render/enx/enx-s021.png",
+      "layout_observado": "titulo-topo+lista-vertical",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

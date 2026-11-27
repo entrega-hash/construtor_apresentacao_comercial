@@ -1,0 +1,55 @@
+{
+  "versao": "1.0",
+  "codigo": "P03",
+  "nome": "O Que Você Vai Receber (grade)",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "visão de todos os entregáveis num slide, **sem** valores.",
+  "sinais": "grade ou lista de todos os itens; \"o que você vai receber\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "itens": {
+      "max_caracteres": 58,
+      "min_itens": 2,
+      "max_itens": 9
+    }
+  },
+  "variantes_layout": [
+    "grade-de-entregas",
+    "tabela-de-entregas"
+  ],
+  "imagem": "Usar pictogramas ou mockups distintos para orientar a leitura. Repartir grades densas.",
+  "contagem_classificacao_principal": 8,
+  "blocos_observados": [
+    "PRODUTO",
+    "ANCORAGEM"
+  ],
+  "referencias": [
+    {
+      "id": "fullstack-s055",
+      "render_local": "referencias/render/fullstack/fullstack-s055.png",
+      "layout_observado": "titulo-topo+lista-numerada",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s074",
+      "render_local": "referencias/render/enx/enx-s074.png",
+      "layout_observado": "titulo+texto-esq|material-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s016",
+      "render_local": "referencias/render/vx/vx-s016.png",
+      "layout_observado": "titulo-topo+diagrama-esq|lista-dir",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

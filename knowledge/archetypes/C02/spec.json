@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "C02",
+  "nome": "Paraíso × Inferno",
+  "bloco_editorial": "CENARIO",
+  "funcao": "contrasta a realidade com o estado ideal e torna o GAP visível.",
+  "sinais": "duas colunas (com × sem, inferno × paraíso), ou um slide que espelha item a item a lista de dores imediatamente anterior (R3).",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "dores": {
+      "max_caracteres": 68,
+      "min_itens": 3,
+      "max_itens": 6
+    },
+    "estado-ideal": {
+      "max_caracteres": 68,
+      "min_itens": 3,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "comparativo-duas-colunas",
+    "par-de-slides-espelhados"
+  ],
+  "imagem": "Usar sinais visuais distintos para as duas colunas. Alinhar os pares na mesma ordem.",
+  "contagem_classificacao_principal": 4,
+  "blocos_observados": [
+    "CENARIO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s012",
+      "render_local": "referencias/render/apt/apt-s012.png",
+      "layout_observado": "dores-esq|ideal-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s013",
+      "render_local": "referencias/render/fsai/fsai-s013.png",
+      "layout_observado": "titulo+bullets-esq|hero-dir",
+      "confianca": "media",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s005",
+      "render_local": "referencias/render/vx/vx-s005.png",
+      "layout_observado": "titulo-topo+comparativo-tres-colunas",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

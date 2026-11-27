@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "M05",
+  "nome": "Diagrama de Processo / Funil",
+  "bloco_editorial": "METODO",
+  "funcao": "mostra o método inteiro como fluxo, ou o funil do lead com a solução da vendedora inserida.",
+  "sinais": "caixas e setas da entrada à entrega; etapas sequenciais; funil.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "etapas": {
+      "max_caracteres": 54,
+      "min_itens": 2,
+      "max_itens": 7
+    },
+    "rotulos": {
+      "max_caracteres": 40,
+      "min_itens": 0,
+      "max_itens": 7
+    }
+  },
+  "variantes_layout": [
+    "funil",
+    "fluxograma"
+  ],
+  "imagem": "Desenhar setas, etapas e rótulos como elementos editáveis. Usar uma direção de leitura inequívoca.",
+  "contagem_classificacao_principal": 8,
+  "blocos_observados": [
+    "METODO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s025",
+      "render_local": "referencias/render/apt/apt-s025.png",
+      "layout_observado": "titulo-topo+fluxo-horizontal+bullets-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s015",
+      "render_local": "referencias/render/enx/enx-s015.png",
+      "layout_observado": "titulo+diagrama-fluxo",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s034",
+      "render_local": "referencias/render/fullstack/fullstack-s034.png",
+      "layout_observado": "titulo-topo+fluxo+rotulos",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

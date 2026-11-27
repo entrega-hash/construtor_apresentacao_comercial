@@ -1,0 +1,54 @@
+{
+  "versao": "1.0",
+  "codigo": "C04",
+  "nome": "Riscos de Fazer Sozinho",
+  "bloco_editorial": "CENARIO",
+  "funcao": "mostra o que dá errado se o lead tentar resolver sem a vendedora.",
+  "sinais": "\"riscos\"; 6–8 itens com ícones em grade ou radial; alerta.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "riscos": {
+      "max_caracteres": 75,
+      "min_itens": 3,
+      "max_itens": 7
+    }
+  },
+  "variantes_layout": [
+    "lista-de-riscos",
+    "grade-de-riscos"
+  ],
+  "imagem": "Usar ícones funcionais de alerta. Reservar os números para riscos com fonte.",
+  "contagem_classificacao_principal": 3,
+  "blocos_observados": [
+    "CENARIO"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s014",
+      "render_local": "referencias/render/fsai/fsai-s014.png",
+      "layout_observado": "titulo-topo+hub-6-icones+legenda-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s012",
+      "render_local": "referencias/render/enx/enx-s012.png",
+      "layout_observado": "diagrama-radial-centro+rotulos",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s030",
+      "render_local": "referencias/render/fullstack/fullstack-s030.png",
+      "layout_observado": "diagrama-radial-centro+rotulos",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

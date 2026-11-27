@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "C03",
+  "nome": "Referência / Tendência Externa",
+  "bloco_editorial": "CENARIO",
+  "funcao": "uma autoridade externa confirma a urgência (estudo, grandes empresas, outro país, ondas tecnológicas).",
+  "sinais": "\"fonte:\"; gráfico de mercado; anos históricos; logos de empresas famosas que **não** são clientes; \"as maiores empresas já…\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "evidencias": {
+      "max_caracteres": 82,
+      "min_itens": 1,
+      "max_itens": 4
+    },
+    "fonte": {
+      "max_caracteres": 95,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "tendencia-com-grafico",
+    "citacao-com-fonte"
+  ],
+  "imagem": "Usar gráfico, estudo ou evidência autorizada. Identificar a fonte em texto.",
+  "contagem_classificacao_principal": 6,
+  "blocos_observados": [
+    "CENARIO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s015",
+      "render_local": "referencias/render/apt/apt-s015.png",
+      "layout_observado": "tese-esq|grade-3x2-fotos-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s009",
+      "render_local": "referencias/render/fsai/fsai-s009.png",
+      "layout_observado": "titulo-topo+linha-do-tempo",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s009",
+      "render_local": "referencias/render/vx/vx-s009.png",
+      "layout_observado": "titulo+bullets-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

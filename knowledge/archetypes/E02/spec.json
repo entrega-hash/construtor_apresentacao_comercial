@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "E02",
+  "nome": "Bio do Sócio",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "autoridade individual de um sócio ou especialista da empresa vendedora.",
+  "sinais": "foto de **uma** pessoa; nome em destaque; 3–8 credenciais (anos, faturamento, pessoas treinadas, formações, parcerias).",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome": {
+      "max_caracteres": 45,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "cargo": {
+      "max_caracteres": 65,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "credenciais": {
+      "max_caracteres": 78,
+      "min_itens": 3,
+      "max_itens": 8
+    }
+  },
+  "variantes_layout": [
+    "foto-esq-credenciais-dir",
+    "foto-dir-credenciais-esq"
+  ],
+  "imagem": "Retrato real fornecido de uma pessoa. Credenciais verificadas nos insumos.",
+  "contagem_classificacao_principal": 12,
+  "blocos_observados": [
+    "EMPRESA"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s003",
+      "render_local": "referencias/render/apt/apt-s003.png",
+      "layout_observado": "foto-esq|nome+bullets-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s002",
+      "render_local": "referencias/render/fsai/fsai-s002.png",
+      "layout_observado": "foto-esq|nome+bullets-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s003",
+      "render_local": "referencias/render/enx/enx-s003.png",
+      "layout_observado": "nome+credenciais-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

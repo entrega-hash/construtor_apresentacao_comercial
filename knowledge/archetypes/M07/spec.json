@@ -1,0 +1,66 @@
+{
+  "versao": "1.0",
+  "codigo": "M07",
+  "nome": "Simulação Numérica",
+  "bloco_editorial": "METODO",
+  "funcao": "calcula o ganho do método (empilhamento de otimizações, calculadora).",
+  "sinais": "tabela ou cascata de números com operações; \"se você aumentar X%…\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "premissas": {
+      "max_caracteres": 82,
+      "min_itens": 1,
+      "max_itens": 5
+    },
+    "indicadores": {
+      "max_caracteres": 48,
+      "min_itens": 1,
+      "max_itens": 6
+    },
+    "resultado": {
+      "max_caracteres": 50,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "tabela-de-simulacao",
+    "equacao-em-etapas"
+  ],
+  "imagem": "Visualizar a conta com unidades, período e premissas. Diferenciar cenário projetado de resultado observado.",
+  "contagem_classificacao_principal": 4,
+  "blocos_observados": [
+    "METODO",
+    "FECHAMENTO",
+    "ANCORAGEM"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s023",
+      "render_local": "referencias/render/apt/apt-s023.png",
+      "layout_observado": "premissas-esq|premissas-dir+setas+totais-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s079",
+      "render_local": "referencias/render/vx/vx-s079.png",
+      "layout_observado": "simulacao-texto-centro",
+      "confianca": "media",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s109",
+      "render_local": "referencias/render/enx/enx-s109.png",
+      "layout_observado": "titulo-topo+tabela",
+      "confianca": "baixa",
+      "papel": "principal"
+    }
+  ]
+}

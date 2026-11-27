@@ -1,0 +1,35 @@
+{
+  "versao": "1.0",
+  "codigo": "A08",
+  "nome": "Escada de Escopo (Âncora Baixa)",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "começa com uma entrada baixa e soma módulos até o total.",
+  "sinais": "degraus ou blocos que se acumulam; \"+ módulo\"; subtotal progressivo.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "modulos": {
+      "max_caracteres": 52,
+      "min_itens": 2,
+      "max_itens": 7
+    },
+    "subtotais": {
+      "max_caracteres": 26,
+      "min_itens": 2,
+      "max_itens": 7
+    }
+  },
+  "variantes_layout": [
+    "escada-cumulativa",
+    "blocos-progressivos"
+  ],
+  "imagem": "Mostrar a progressão com valores editáveis. Conferir a soma em cada degrau.",
+  "contagem_classificacao_principal": 0,
+  "blocos_observados": [],
+  "referencias": []
+}

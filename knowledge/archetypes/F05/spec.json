@@ -1,0 +1,47 @@
+{
+  "versao": "1.0",
+  "codigo": "F05",
+  "nome": "Encerramento",
+  "bloco_editorial": "FECHAMENTO",
+  "funcao": "fecha o deck com a marca ou um agradecimento, sem preço e sem CTA.",
+  "sinais": "último slide; logo; \"obrigado\"; contatos.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "agradecimento": {
+      "max_caracteres": 58,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "contato": {
+      "max_caracteres": 65,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "marca-central",
+    "agradecimento-e-marca"
+  ],
+  "imagem": "Usar marca fornecida. Deixar CTA e preço fora da arte de encerramento.",
+  "contagem_classificacao_principal": 2,
+  "blocos_observados": [
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s083",
+      "render_local": "referencias/render/apt/apt-s083.png",
+      "layout_observado": "titulo-esq+marca-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s099",
+      "render_local": "referencias/render/vx/vx-s099.png",
+      "layout_observado": "foto-palco+marca-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

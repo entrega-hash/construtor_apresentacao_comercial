@@ -1,0 +1,62 @@
+{
+  "versao": "1.0",
+  "codigo": "A06",
+  "nome": "Benchmark de Mercado / Custo de Montar Sozinho",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "compara com o preço de concorrentes ou com o custo de montar internamente (salários, ferramentas).",
+  "sinais": "tabela de custos internos; \"contratar um X custa R$\"; concorrentes.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "custos": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 8
+    },
+    "valores": {
+      "max_caracteres": 26,
+      "min_itens": 1,
+      "max_itens": 8
+    },
+    "fonte": {
+      "max_caracteres": 85,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "periodo": {
+      "max_caracteres": 32,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "tabela-de-benchmark",
+    "comparativo-de-custos"
+  ],
+  "imagem": "Mostrar custos comparáveis com mesma moeda e período. Identificar origem e escopo.",
+  "contagem_classificacao_principal": 2,
+  "blocos_observados": [
+    "ANCORAGEM"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s066",
+      "render_local": "referencias/render/apt/apt-s066.png",
+      "layout_observado": "3-cards-verticais-centro",
+      "confianca": "media",
+      "papel": "principal"
+    },
+    {
+      "id": "apt-s067",
+      "render_local": "referencias/render/apt/apt-s067.png",
+      "layout_observado": "tabela-esq|prints-dir",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

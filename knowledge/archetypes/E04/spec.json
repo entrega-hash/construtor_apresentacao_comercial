@@ -1,0 +1,52 @@
+{
+  "versao": "1.0",
+  "codigo": "E04",
+  "nome": "Trajetória & Mídia",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "marcos da empresa no tempo (fundação, crescimento, sede nova, eventos, aparições em mídia, prêmios).",
+  "sinais": "anos e datas da empresa; linha do tempo; logos de veículos; capa de matéria; prêmio ou placa com legenda; evento com nome.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "marcos": {
+      "max_caracteres": 75,
+      "min_itens": 1,
+      "max_itens": 6
+    },
+    "fonte": {
+      "max_caracteres": 75,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "linha-do-tempo",
+    "mosaico-com-legendas"
+  ],
+  "imagem": "Usar fotos, matérias ou logos autorizados. Associar cada visual ao marco.",
+  "contagem_classificacao_principal": 2,
+  "blocos_observados": [
+    "EMPRESA"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s010",
+      "render_local": "referencias/render/apt/apt-s010.png",
+      "layout_observado": "marcos+logos-esq|fotos-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s010",
+      "render_local": "referencias/render/fullstack/fullstack-s010.png",
+      "layout_observado": "titulo+bullets-esq|evidencia-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

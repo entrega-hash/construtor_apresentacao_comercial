@@ -1,0 +1,52 @@
+{
+  "versao": "1.0",
+  "codigo": "F04",
+  "nome": "Abertura de Downsell",
+  "bloco_editorial": "FECHAMENTO",
+  "funcao": "abre o produto alternativo depois do fechamento do principal.",
+  "sinais": "novo nome de produto depois de um F03; \"outra opção\", \"versão\", \"imersão\"; o primeiro slide com `pitch=downsell-1`.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome-do-produto": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "promessa": {
+      "max_caracteres": 95,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "escopo": {
+      "max_caracteres": 85,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "capa-do-alternativo",
+    "nome-e-hero"
+  ],
+  "imagem": "Usar visual que identifique o produto alternativo. Evitar reutilizar título ou preço do principal.",
+  "contagem_classificacao_principal": 7,
+  "blocos_observados": [
+    "PRODUTO"
+  ],
+  "referencias": [
+    {
+      "id": "fullstack-s190",
+      "render_local": "referencias/render/fullstack/fullstack-s190.png",
+      "layout_observado": "titulo+promessa-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s072",
+      "render_local": "referencias/render/enx/enx-s072.png",
+      "layout_observado": "titulo+texto-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

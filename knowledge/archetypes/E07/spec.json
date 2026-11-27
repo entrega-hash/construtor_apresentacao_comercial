@@ -1,0 +1,45 @@
+{
+  "versao": "1.0",
+  "codigo": "E07",
+  "nome": "Estrutura / Sede / Bastidores",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "materialidade operacional da empresa (sede, escritórios, equipe, estúdio, operação acontecendo).",
+  "sinais": "fotos do espaço físico ou do time; \"nossa estrutura\", \"nosso time\", números de equipe.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "descricao": {
+      "max_caracteres": 82,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "legendas": {
+      "max_caracteres": 48,
+      "min_itens": 0,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "foto-ampla",
+    "mosaico-de-estrutura"
+  ],
+  "imagem": "Usar fotos fornecidas da equipe ou da estrutura. Identificar local quando fizer parte da prova.",
+  "contagem_classificacao_principal": 1,
+  "blocos_observados": [
+    "PRODUTO"
+  ],
+  "referencias": [
+    {
+      "id": "enx-s097",
+      "render_local": "referencias/render/enx/enx-s097.png",
+      "layout_observado": "mosaico-fotos",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "versao": "1.0",
+  "codigo": "A07",
+  "nome": "ROI / Break-even",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "mostra que o investimento se paga (1 venda paga; valor por sócio por dia).",
+  "sinais": "\"se paga com\"; \"R$ X por dia\"; cálculo de retorno sobre o preço.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "investimento": {
+      "max_caracteres": 28,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "premissas": {
+      "max_caracteres": 77,
+      "min_itens": 1,
+      "max_itens": 4
+    },
+    "ponto-de-equilibrio": {
+      "max_caracteres": 55,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "equacao-de-retorno",
+    "indicador-e-calculo"
+  ],
+  "imagem": "Mostrar cálculo verificável. Identificar o preço recebido e explicitar as hipóteses.",
+  "contagem_classificacao_principal": 1,
+  "blocos_observados": [
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "vx-s090",
+      "render_local": "referencias/render/vx/vx-s090.png",
+      "layout_observado": "investimento-esq|retornos-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

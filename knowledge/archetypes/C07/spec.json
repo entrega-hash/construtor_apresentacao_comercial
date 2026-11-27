@@ -1,0 +1,55 @@
+{
+  "versao": "1.0",
+  "codigo": "C07",
+  "nome": "Quanto Valeria Tudo Isso?",
+  "bloco_editorial": "CENARIO",
+  "funcao": "grade de benefícios do estado futuro fechada com a pergunta de valor. Carrega o pacto de saída do cenário.",
+  "sinais": "\"quanto valeria…\", \"não seria perfeito?\", \"depois de…\"; 4–8 benefícios em cards.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "pergunta": {
+      "max_caracteres": 85,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "beneficios": {
+      "max_caracteres": 73,
+      "min_itens": 2,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "grade-e-pergunta",
+    "lista-e-pergunta"
+  ],
+  "imagem": "Usar um ícone por benefício quando ajudar a leitura. A pergunta deve ter destaque próprio.",
+  "contagem_classificacao_principal": 4,
+  "blocos_observados": [
+    "METODO",
+    "CENARIO"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s017",
+      "render_local": "referencias/render/fsai/fsai-s017.png",
+      "layout_observado": "titulo-topo+grade-3x2-cards+pergunta-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s013",
+      "render_local": "referencias/render/enx/enx-s013.png",
+      "layout_observado": "titulo-topo+grade-cards",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s031",
+      "render_local": "referencias/render/fullstack/fullstack-s031.png",
+      "layout_observado": "grade-3x2-icones+pergunta-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

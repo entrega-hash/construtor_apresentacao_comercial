@@ -1,0 +1,49 @@
+{
+  "versao": "1.0",
+  "codigo": "A01",
+  "nome": "Quanto Vale?",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "abre a ancoragem com a lógica \"primeiro o quanto vale\".",
+  "sinais": "\"Quanto vale?\" isolado, sem números.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "pergunta": {
+      "max_caracteres": 50,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "pergunta-central",
+    "pergunta-e-hero"
+  ],
+  "imagem": "Usar metáfora visual opcional. Guardar cifras para os slides seguintes.",
+  "contagem_classificacao_principal": 6,
+  "blocos_observados": [
+    "ANCORAGEM"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s058",
+      "render_local": "referencias/render/fsai/fsai-s058.png",
+      "layout_observado": "pergunta-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s051",
+      "render_local": "referencias/render/vx/vx-s051.png",
+      "layout_observado": "pergunta-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s060",
+      "render_local": "referencias/render/enx/enx-s060.png",
+      "layout_observado": "titulo+texto-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

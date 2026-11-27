@@ -1,0 +1,57 @@
+{
+  "versao": "1.0",
+  "codigo": "A04",
+  "nome": "Desconto Hipotético",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "pergunta de compromisso (\"Se você pudesse ter X% de desconto… seria cliente hoje?\").",
+  "sinais": "percentual hipotético; valor resultante; pergunta direta.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "pergunta": {
+      "max_caracteres": 90,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "desconto": {
+      "max_caracteres": 24,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "hipotese": {
+      "max_caracteres": 32,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "pergunta-e-numero",
+    "pergunta-e-destaque"
+  ],
+  "imagem": "Destacar a natureza hipotética. Manter a arte distinta da condição real e calcular o valor sobre a base correta.",
+  "contagem_classificacao_principal": 0,
+  "blocos_observados": [],
+  "referencias": [
+    {
+      "id": "fsai-s060",
+      "render_local": "referencias/render/fsai/fsai-s060.png",
+      "layout_observado": "tabela-topo+total+pergunta-rodape",
+      "confianca": "alta",
+      "papel": "secundario"
+    },
+    {
+      "id": "fullstack-s099",
+      "render_local": "referencias/render/fullstack/fullstack-s099.png",
+      "layout_observado": "lista-e-valores+total+pergunta-rodape",
+      "confianca": "alta",
+      "papel": "secundario"
+    },
+    {
+      "id": "enx-s062",
+      "render_local": "referencias/render/enx/enx-s062.png",
+      "layout_observado": "titulo-topo+tabela",
+      "confianca": "media",
+      "papel": "secundario"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "E01",
+  "nome": "Capa-Promessa",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "abre o deck, apresenta empresa ou produto e, idealmente, a promessa (\"oportunidade de [transformação] para ter [benefícios]\").",
+  "sinais": "primeira posição do pitch, ou primeira depois de um FORA; logo em destaque; pouco texto; frase-promessa, quando houver.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "marca": {
+      "max_caracteres": 45,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "promessa": {
+      "max_caracteres": 95,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "subtitulo": {
+      "max_caracteres": 75,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "marca-centralizada",
+    "promessa-esq-retrato-dir"
+  ],
+  "imagem": "Usar o logo da vendedora. Retrato de sócios apenas com foto fornecida.",
+  "contagem_classificacao_principal": 7,
+  "blocos_observados": [
+    "EMPRESA"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s001",
+      "render_local": "referencias/render/apt/apt-s001.png",
+      "layout_observado": "titulo-esq+subtitulo+marca-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s001",
+      "render_local": "referencias/render/fsai/fsai-s001.png",
+      "layout_observado": "logo-esq+hero-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s001",
+      "render_local": "referencias/render/vx/vx-s001.png",
+      "layout_observado": "logotipo-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

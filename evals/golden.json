@@ -1,0 +1,83 @@
+{
+    "decisaoFase6": {
+        "autorizada": true,
+        "data": "27/11/2026",
+        "fundamento": "Aceite dos sete PDFs pelo responsável e autorização expressa para seguir."
+    },
+    "casos":  [
+                  {
+                      "id":  "apt",
+                      "tipo":  "referencia",
+                      "marca":  "Full Sales System",
+                      "referencia":  "../referencias/render/pdf/apt.pdf",
+                      "pacote":  "../runs/fase-5/golden/apt/final",
+                      "avaliacao":  "../casos/avaliacoes/apt.json",
+                      "revisao":  "../runs/fase-5/golden/apt/revisao"
+                  },
+                  {
+                      "id":  "enx",
+                      "tipo":  "referencia",
+                      "marca":  "Full Sales System",
+                      "referencia":  "../referencias/render/pdf/enx.pdf",
+                      "pacote":  "../runs/fase-5/golden/enx/final",
+                      "avaliacao":  "../casos/avaliacoes/enx.json",
+                      "revisao":  "../runs/fase-5/golden/enx/revisao"
+                  },
+                  {
+                      "id":  "fsai",
+                      "tipo":  "referencia",
+                      "marca":  "Full Sales System",
+                      "referencia":  "../referencias/render/pdf/fsai.pdf",
+                      "pacote":  "../runs/fase-5/golden/fsai/final",
+                      "avaliacao":  "../casos/avaliacoes/fsai.json",
+                      "revisao":  "../runs/fase-5/golden/fsai/revisao"
+                  },
+                  {
+                      "id":  "fullstack",
+                      "tipo":  "referencia",
+                      "marca":  "Full Sales System",
+                      "referencia":  "../referencias/render/pdf/fullstack.pdf",
+                      "pacote":  "../runs/fase-5/golden/fullstack/final",
+                      "avaliacao":  "../casos/avaliacoes/fullstack.json",
+                      "revisao":  "../runs/fase-5/golden/fullstack/revisao"
+                  },
+                  {
+                      "id":  "vx",
+                      "tipo":  "referencia",
+                      "marca":  "Full Sales System",
+                      "referencia":  "../referencias/render/pdf/vx.pdf",
+                      "pacote":  "../runs/fase-5/golden/vx/final",
+                      "avaliacao":  "../casos/avaliacoes/vx.json",
+                      "revisao":  "../runs/fase-5/golden/vx/revisao"
+                  },
+                  {
+                      "id":  "gr-academy",
+                      "tipo":  "cliente",
+                      "marca":  "GR Academy",
+                      "referencia":  "../Empresas/GR Academy/Apresentação  Prospera - Programa de Negócios Anual - Setembro2026.pdf",
+                      "pacote":  "../runs/fase-4/gr-academy/final",
+                      "avaliacao":  "../casos/avaliacoes/gr-academy.json",
+                      "revisao":  "../runs/fase-4/gr-academy/revisao"
+                  },
+                  {
+                      "id":  "galvao-e-silva",
+                      "tipo":  "cliente",
+                      "marca":  "Galvão \u0026 Silva",
+                      "referencia":  "../Empresas/Insumos Galvão e Silva/Insumos Galvão e Silva/Apresentação Comercial B  Geral Dr André (1).pdf",
+                      "pacote":  "../runs/fase-5/triagem/galvao-e-silva/final",
+                      "avaliacao":  "../casos/avaliacoes/galvao-e-silva.json",
+                      "revisao":  "../runs/fase-5/triagem/galvao-e-silva/revisao"
+                  },
+                  {
+                      "id":  "laquila",
+                      "tipo":  "cliente",
+                      "marca":  "Laquila Marketing",
+                      "referencia":  "../runs/fase-3/comparativo/Comparativo-de-Marcas-Fase-3.pdf"
+                  },
+                  {
+                      "id":  "se7e",
+                      "tipo":  "cliente",
+                      "marca":  "SE7E Cursos"
+                  }
+              ]
+}

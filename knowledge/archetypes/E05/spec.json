@@ -1,0 +1,62 @@
+{
+  "versao": "1.0",
+  "codigo": "E05",
+  "nome": "Parede de Clientes / Depoimentos",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "prova social em volume (\"muita gente confia\").",
+  "sinais": "grade de logos de **clientes**; mosaico de prints de depoimento ou WhatsApp; vários rostos de clientes; \"quem já confia\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 65,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "extratos": {
+      "max_caracteres": 85,
+      "min_itens": 0,
+      "max_itens": 6
+    },
+    "atribuicoes": {
+      "max_caracteres": 48,
+      "min_itens": 0,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "grade-de-logos",
+    "colagem-de-depoimentos"
+  ],
+  "imagem": "Usar logos e mensagens reais com autorização. Recortar dados pessoais desnecessários.",
+  "contagem_classificacao_principal": 21,
+  "blocos_observados": [
+    "METODO",
+    "PRODUTO",
+    "ANCORAGEM",
+    "EMPRESA"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s071",
+      "render_local": "referencias/render/apt/apt-s071.png",
+      "layout_observado": "mosaico-4-prints+callouts-topo",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s011",
+      "render_local": "referencias/render/fullstack/fullstack-s011.png",
+      "layout_observado": "titulo-topo+grade-retratos",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s084",
+      "render_local": "referencias/render/enx/enx-s084.png",
+      "layout_observado": "colagem-prints+legendas",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

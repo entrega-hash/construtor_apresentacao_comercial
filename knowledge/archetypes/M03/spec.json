@@ -1,0 +1,52 @@
+{
+  "versao": "1.0",
+  "codigo": "M03",
+  "nome": "Hub com Pilar Destacado",
+  "bloco_editorial": "METODO",
+  "funcao": "navegação. Repete o hub com um pilar realçado e anuncia o detalhe desse pilar.",
+  "sinais": "o mesmo diagrama do M02 com brilho, cor ou zoom em **um** segmento; quase sem texto novo.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "pilares": {
+      "max_caracteres": 42,
+      "min_itens": 3,
+      "max_itens": 7
+    },
+    "pilar-ativo": {
+      "max_caracteres": 42,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "mandala-com-destaque",
+    "hub-em-grade-com-destaque"
+  ],
+  "imagem": "Reusar o hub e sinalizar um pilar por cor e forma. Preservar o contexto dos demais.",
+  "contagem_classificacao_principal": 6,
+  "blocos_observados": [
+    "METODO"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s021",
+      "render_local": "referencias/render/fsai/fsai-s021.png",
+      "layout_observado": "hub-6-pilares+destaque-pilar",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s025",
+      "render_local": "referencias/render/fsai/fsai-s025.png",
+      "layout_observado": "hub-6-pilares+destaque-pilar",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

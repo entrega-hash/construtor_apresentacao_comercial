@@ -1,0 +1,69 @@
+{
+  "versao": "1.0",
+  "codigo": "F03",
+  "nome": "Condição Especial",
+  "bloco_editorial": "FECHAMENTO",
+  "funcao": "mostra o preço da condição com o regular riscado ou lado a lado. O nome é configurável (\"Valor Protagonista\", \"Valor Acelerado\"…).",
+  "sinais": "dois preços; o regular riscado ou em painel secundário; nome da condição; asterisco; parcelas.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome-da-condicao": {
+      "max_caracteres": 55,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "preco-regular": {
+      "max_caracteres": 28,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "preco-especial": {
+      "max_caracteres": 28,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "parcelamento": {
+      "max_caracteres": 54,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "termos": {
+      "max_caracteres": 78,
+      "min_itens": 0,
+      "max_itens": 4
+    }
+  },
+  "variantes_layout": [
+    "precos-lado-a-lado",
+    "regular-riscado"
+  ],
+  "imagem": "Usar condições recebidas e identificar preço regular e especial sem depender só da cor ou do traço.",
+  "contagem_classificacao_principal": 21,
+  "blocos_observados": [
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s077",
+      "render_local": "referencias/render/apt/apt-s077.png",
+      "layout_observado": "preco-regular-esq|preco-condicao-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s062",
+      "render_local": "referencias/render/fsai/fsai-s062.png",
+      "layout_observado": "preco-regular-esq|condicao-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s065",
+      "render_local": "referencias/render/vx/vx-s065.png",
+      "layout_observado": "preco-regular-esq|oportunidade-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

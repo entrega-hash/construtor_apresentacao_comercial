@@ -1,0 +1,65 @@
+{
+  "versao": "1.0",
+  "codigo": "P06",
+  "nome": "Comparativo de Planos",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "planos ou versões lado a lado, com os extremos empurrando para o plano-alvo.",
+  "sinais": "2–4 colunas de planos com checks; destaque no plano-alvo.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "planos": {
+      "max_caracteres": 40,
+      "min_itens": 2,
+      "max_itens": 4
+    },
+    "criterios": {
+      "max_caracteres": 60,
+      "min_itens": 2,
+      "max_itens": 9
+    },
+    "celulas": {
+      "max_caracteres": 35,
+      "min_itens": 4,
+      "max_itens": 36
+    }
+  },
+  "variantes_layout": [
+    "matriz-de-planos",
+    "duas-colunas"
+  ],
+  "imagem": "Usar matriz editável. Diferenciar incluído, limitado e ausente também em texto.",
+  "contagem_classificacao_principal": 5,
+  "blocos_observados": [
+    "FECHAMENTO",
+    "PRODUTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s082",
+      "render_local": "referencias/render/apt/apt-s082.png",
+      "layout_observado": "3-colunas-planos+termos-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s077",
+      "render_local": "referencias/render/enx/enx-s077.png",
+      "layout_observado": "titulo-topo+tabela",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s115",
+      "render_local": "referencias/render/fullstack/fullstack-s115.png",
+      "layout_observado": "tabela-comparativa-com-checks",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

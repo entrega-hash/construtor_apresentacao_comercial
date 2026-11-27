@@ -254,7 +254,7 @@ Os IDs de modelo de cada provedor ficam em um **registry de configuração**, n�
 - Seleção: gerar 2–4 variações; Claude visão escolhe pela rubrica (aderência ao brief, consistência com o deck, espaço livre para o texto do template, ausência de artefatos/texto espúrio).
 
 ### 7.4 Fase de desenvolvimento
-Durante as fases 1–3, a exploração de estilos pode usar os conectores MCP (fal.ai, Recraft, Higgsfield) dentro do Claude Code. A Engine usa as **APIs diretas** com chaves em variáveis de ambiente.
+Durante as fases 1–3, a exploração de estilos pode usar os conectores MCP (fal.ai, Recraft, Higgsfield) dentro do Claude Code. Quando habilitados, os provedores são integrados à Engine por APIs diretas. O pipeline também funciona sem provedores de imagem, compondo em HTML/CSS com os ativos locais aprovados. Se o roteiro pedir geração indisponível, aplique o fallback do template e sinalize o ativo ausente para revisão. Nas fotos, preserve o original quando a remoção de fundo estiver indisponível.
 
 ---
 
@@ -412,6 +412,8 @@ Progresso: o frontend assina `job_events` via Supabase Realtime.
 ---
 
 ## 14. CLI (fases 1–5)
+
+O [CLI local](../packages/engine/README.md) implementa `propose` para sugerir um briefing a partir de padrões nos insumos e `prepare`, `approve` e `build` para casos com briefing estruturado e evidências locais. O comando `render` continua disponível para composições de teste. A sequência abaixo descreve o pipeline planejado.
 
 ```
 pnpm engine ingest   casos/<cliente>/            # lê insumos/ e gera runs/<id>/ingest.json

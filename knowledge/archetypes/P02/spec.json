@@ -1,0 +1,70 @@
+{
+  "versao": "1.0",
+  "codigo": "P02",
+  "nome": "Entregável",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "um entregável por slide (título forte + benefício + materialidade + valor de mercado opcional).",
+  "sinais": "nome do entregável; 1–5 bullets ou um parágrafo; print, mockup ou foto; \"Valor de mercado: R$\", quando houver.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome-do-entregavel": {
+      "max_caracteres": 65,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "beneficio": {
+      "max_caracteres": 95,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "detalhes": {
+      "max_caracteres": 77,
+      "min_itens": 0,
+      "max_itens": 5
+    },
+    "frequencia": {
+      "max_caracteres": 45,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "valor-de-mercado": {
+      "max_caracteres": 26,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "texto-e-mockup",
+    "texto-e-foto",
+    "lista-de-entrega"
+  ],
+  "imagem": "Mostrar material real ou um mockup fiel. Usar valor de mercado recebido ou marcado para aprovação.",
+  "contagem_classificacao_principal": 137,
+  "blocos_observados": [
+    "PRODUTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s042",
+      "render_local": "referencias/render/apt/apt-s042.png",
+      "layout_observado": "titulo+bullets-esq|imagem-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s044",
+      "render_local": "referencias/render/fsai/fsai-s044.png",
+      "layout_observado": "titulo+bullets-esq|print-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s018",
+      "render_local": "referencias/render/vx/vx-s018.png",
+      "layout_observado": "titulo+bullets-esq|foto-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

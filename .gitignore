@@ -5,6 +5,7 @@
 
 # Insumos de clientes (confidencial)
 casos/
+/[Ee]mpresas/
 
 # Saídas de execução
 runs/

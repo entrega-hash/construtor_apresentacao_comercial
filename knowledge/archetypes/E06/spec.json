@@ -1,0 +1,71 @@
+{
+  "versao": "1.0",
+  "codigo": "E06",
+  "nome": "Estudo de Caso",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "um cliente da vendedora, com resultado numérico, prazo e o que fez (ligado ao método).",
+  "sinais": "\"ESTUDO DE CASO #N\", \"CASE:\", \"O QUE FEZ:\"; nome e segmento do cliente; antes → depois. Pode aparecer reusado no método (bloco da posição, R7).",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "cliente": {
+      "max_caracteres": 55,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "contexto": {
+      "max_caracteres": 90,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "acao": {
+      "max_caracteres": 90,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "resultado": {
+      "max_caracteres": 65,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "prazo": {
+      "max_caracteres": 40,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "caso-antes-depois",
+    "prova-com-print"
+  ],
+  "imagem": "Usar prova real do mesmo caso. Mostrar unidade, prazo e vínculo com a ação quando disponíveis.",
+  "contagem_classificacao_principal": 15,
+  "blocos_observados": [
+    "METODO",
+    "PRODUTO",
+    "EMPRESA"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s018",
+      "render_local": "referencias/render/apt/apt-s018.png",
+      "layout_observado": "case+acoes-esq|fotos+diagrama-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s017",
+      "render_local": "referencias/render/fullstack/fullstack-s017.png",
+      "layout_observado": "titulo+bullets-esq|evidencia-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s105",
+      "render_local": "referencias/render/enx/enx-s105.png",
+      "layout_observado": "titulo-topo+print-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

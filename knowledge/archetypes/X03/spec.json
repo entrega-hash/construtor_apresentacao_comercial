@@ -1,0 +1,41 @@
+{
+  "versao": "1.0",
+  "codigo": "X03",
+  "nome": "Fora do Framework (outro)",
+  "bloco_editorial": "FORA",
+  "funcao": "o slide não serve a nenhum bloco (mapa mental do cliente feito na call, funil de indicação ou embaixadores fora da oferta, vídeo solto, slide em branco, rascunho).",
+  "sinais": "conteúdo sem relação com a venda do produto do deck.",
+  "selecionavel_no_pitch": false,
+  "estado": "candidato-estrutural",
+  "copy": {
+    "descricao": {
+      "max_caracteres": 90,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "registro-sem-template"
+  ],
+  "imagem": "Registrar o conteúdo observado no catálogo. Excluir da seleção automática de slides comerciais.",
+  "contagem_classificacao_principal": 3,
+  "blocos_observados": [
+    "FORA"
+  ],
+  "referencias": [
+    {
+      "id": "vx-s055",
+      "render_local": "referencias/render/vx/vx-s055.png",
+      "layout_observado": "tabelas-duplas-centro",
+      "confianca": "baixa",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s089",
+      "render_local": "referencias/render/vx/vx-s089.png",
+      "layout_observado": "titulo-topo+lista-quatro-passos",
+      "confianca": "baixa",
+      "papel": "principal"
+    }
+  ]
+}

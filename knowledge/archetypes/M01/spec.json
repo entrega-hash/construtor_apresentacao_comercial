@@ -1,0 +1,30 @@
+{
+  "versao": "1.0",
+  "codigo": "M01",
+  "nome": "Abertura do Método",
+  "bloco_editorial": "METODO",
+  "funcao": "apresenta o nome do método proprietário e a promessa, antes de mostrar os pilares.",
+  "sinais": "nome do método em destaque; \"conheça o método\"; sem diagrama de pilares.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome-do-metodo": {
+      "max_caracteres": 55,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "promessa": {
+      "max_caracteres": 95,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "abertura-do-metodo",
+    "nome-e-hero"
+  ],
+  "imagem": "Usar um visual que represente o mecanismo. Destacar o nome como texto editável.",
+  "contagem_classificacao_principal": 0,
+  "blocos_observados": [],
+  "referencias": []
+}

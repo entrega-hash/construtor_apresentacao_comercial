@@ -1,0 +1,61 @@
+{
+  "versao": "1.0",
+  "codigo": "M02",
+  "nome": "Mandala / Hub de Pilares",
+  "bloco_editorial": "METODO",
+  "funcao": "visão geral do método em 4–7 pilares, sem destaque individual. Também serve de recapitulação no fim do método (com ou sem bullets por pilar). É o lugar do pacto \"1º, 2º e 3º\".",
+  "sinais": "diagrama radial, hexagonal ou em roda; nome do método no centro; pilares numerados.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "pilares": {
+      "max_caracteres": 42,
+      "min_itens": 3,
+      "max_itens": 7
+    },
+    "resumos": {
+      "max_caracteres": 68,
+      "min_itens": 0,
+      "max_itens": 7
+    }
+  },
+  "variantes_layout": [
+    "mandala-completa",
+    "hub-em-grade"
+  ],
+  "imagem": "Desenhar o hub com rótulos editáveis. Vincular cada resumo ao pilar correspondente.",
+  "contagem_classificacao_principal": 10,
+  "blocos_observados": [
+    "PRODUTO",
+    "METODO",
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s020",
+      "render_local": "referencias/render/fsai/fsai-s020.png",
+      "layout_observado": "hub-6-pilares-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s016",
+      "render_local": "referencias/render/enx/enx-s016.png",
+      "layout_observado": "diagrama-radial-centro+rotulos",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s036",
+      "render_local": "referencias/render/fullstack/fullstack-s036.png",
+      "layout_observado": "titulo-topo+mandala-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

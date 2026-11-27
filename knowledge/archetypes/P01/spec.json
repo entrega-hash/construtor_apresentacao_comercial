@@ -1,0 +1,60 @@
+{
+  "versao": "1.0",
+  "codigo": "P01",
+  "nome": "Abertura do Produto (4 pontos)",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "revela o produto comercial e define o programa (\"No que consiste o [Produto]\" + 4 pontos). Pode ocupar 2 slides (R3).",
+  "sinais": "nome ou logo do produto; \"no que consiste\"; \"4 pontos que definem\"; duração do ciclo.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome-do-produto": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "definicao": {
+      "max_caracteres": 100,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "pontos": {
+      "max_caracteres": 72,
+      "min_itens": 0,
+      "max_itens": 4
+    }
+  },
+  "variantes_layout": [
+    "capa-e-definicao",
+    "quatro-pontos"
+  ],
+  "imagem": "Usar identidade do produto e elementos de marca fornecidos. Manter a definição junto ao nome.",
+  "contagem_classificacao_principal": 16,
+  "blocos_observados": [
+    "PRODUTO",
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s039",
+      "render_local": "referencias/render/apt/apt-s039.png",
+      "layout_observado": "nome+definicao+provas-esq|selo-dir+logos-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s042",
+      "render_local": "referencias/render/fsai/fsai-s042.png",
+      "layout_observado": "logo-topo-dir+definicao-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s015",
+      "render_local": "referencias/render/vx/vx-s015.png",
+      "layout_observado": "titulo+paragrafos-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

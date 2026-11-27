@@ -1,0 +1,49 @@
+{
+  "versao": "1.0",
+  "codigo": "P09",
+  "nome": "Dúvidas?",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "pausa para perguntas e lugar dos pactos finais do produto (\"Utilizaria?\", \"de 0 a 10\", \"posso te considerar cliente?\").",
+  "sinais": "\"Dúvidas?\" ou \"Ficou alguma dúvida?\" isolado; ponto de interrogação gráfico.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "pergunta": {
+      "max_caracteres": 45,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "pergunta-central",
+    "pergunta-e-simbolo"
+  ],
+  "imagem": "Usar elemento visual simples com espaço para a pausa do closer.",
+  "contagem_classificacao_principal": 8,
+  "blocos_observados": [
+    "PRODUTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s064",
+      "render_local": "referencias/render/apt/apt-s064.png",
+      "layout_observado": "interrogacao+titulo-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s057",
+      "render_local": "referencias/render/fsai/fsai-s057.png",
+      "layout_observado": "hero-esq|pergunta-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s050",
+      "render_local": "referencias/render/vx/vx-s050.png",
+      "layout_observado": "pergunta-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

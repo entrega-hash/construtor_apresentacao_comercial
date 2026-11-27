@@ -1,0 +1,57 @@
+{
+  "versao": "1.0",
+  "codigo": "C08",
+  "nome": "Frase de Impacto / Metáfora",
+  "bloco_editorial": "CENARIO",
+  "funcao": "uma ideia de efeito (frase, metáfora, provocação) que marca a virada. Aparece em qualquer bloco; o bloco é o da posição.",
+  "sinais": "até cerca de 25 palavras; sem bullets; imagem hero forte.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "frase": {
+      "max_caracteres": 100,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "apoio": {
+      "max_caracteres": 60,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "frase-central",
+    "frase-esq-hero-dir"
+  ],
+  "imagem": "Usar um hero que reforce a virada. Renderizar a frase em HTML, mesmo quando a referência estiver rasterizada.",
+  "contagem_classificacao_principal": 31,
+  "blocos_observados": [
+    "METODO",
+    "PRODUTO",
+    "CENARIO",
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s037",
+      "render_local": "referencias/render/apt/apt-s037.png",
+      "layout_observado": "frase-esq|imagem-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s004",
+      "render_local": "referencias/render/vx/vx-s004.png",
+      "layout_observado": "titulo+frase-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s031",
+      "render_local": "referencias/render/enx/enx-s031.png",
+      "layout_observado": "frase-destaque",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

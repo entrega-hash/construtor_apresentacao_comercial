@@ -1,0 +1,64 @@
+{
+  "versao": "1.0",
+  "codigo": "A05",
+  "nome": "Custo de Oportunidade por Case",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "o quanto o lead perde por mês ou ano sem a solução, calculado sobre um case.",
+  "sinais": "\"para X, estar fora custaria R$ Y/mês\"; case + cálculo.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "caso": {
+      "max_caracteres": 58,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "premissa": {
+      "max_caracteres": 85,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "perda": {
+      "max_caracteres": 32,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "periodo": {
+      "max_caracteres": 32,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "caso-e-calculo",
+    "indicador-e-contexto"
+  ],
+  "imagem": "Usar evidência real e explicitar as premissas do cálculo de oportunidade.",
+  "contagem_classificacao_principal": 14,
+  "blocos_observados": [
+    "ANCORAGEM"
+  ],
+  "referencias": [
+    {
+      "id": "vx-s054",
+      "render_local": "referencias/render/vx/vx-s054.png",
+      "layout_observado": "foto-esq|case+custo-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s092",
+      "render_local": "referencias/render/fullstack/fullstack-s092.png",
+      "layout_observado": "case+calculo-esq|retrato-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "apt-s068",
+      "render_local": "referencias/render/apt/apt-s068.png",
+      "layout_observado": "titulo+bullets-esq+pergunta-rodape",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "versao": "1.0",
+  "codigo": "C05",
+  "nome": "Armadilha da Alternativa",
+  "bloco_editorial": "CENARIO",
+  "funcao": "desmonta **uma** alternativa concreta que o lead consideraria (contratar alguém, ferramenta genérica, delegar ao gerente).",
+  "sinais": "o título nomeia a alternativa; lista de falhas; moldura de erro ou \"x\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "alternativa": {
+      "max_caracteres": 60,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "armadilhas": {
+      "max_caracteres": 73,
+      "min_itens": 1,
+      "max_itens": 5
+    }
+  },
+  "variantes_layout": [
+    "alternativa-e-limitacoes",
+    "grade-de-armadilhas"
+  ],
+  "imagem": "Mostrar a alternativa com ícone ou ilustração. Evitar logos de concorrentes sem insumo.",
+  "contagem_classificacao_principal": 4,
+  "blocos_observados": [
+    "CENARIO",
+    "METODO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s014",
+      "render_local": "referencias/render/apt/apt-s014.png",
+      "layout_observado": "titulo+bullets-esq+alerta-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s015",
+      "render_local": "referencias/render/fsai/fsai-s015.png",
+      "layout_observado": "painel-alerta+titulo+bullets",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s006",
+      "render_local": "referencias/render/vx/vx-s006.png",
+      "layout_observado": "titulo+bullets-esq|hero-dir",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

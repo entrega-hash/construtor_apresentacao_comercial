@@ -1,0 +1,29 @@
+# Construtor de Apresentações Comerciais
+
+Sistema que recebe insumos de uma empresa vendedora (transcrições, mapas mentais, site, redes,
+produtos, preços e manual da marca) e monta sozinho a apresentação comercial High Ticket de um
+produto: PDF de slides-imagem 4K no framework **Empresa → Cenário → Método → Produto →
+Ancoragem → Fechamento**, na identidade visual da empresa vendedora.
+
+## Fontes de verdade
+- `docs/PRD-Estrutural.md`: o que o sistema faz (aprovado em 26/11/2026).
+- `docs/PRD-Tecnico.md`: como é construído (aprovado em 26/11/2026).
+- `knowledge/`: cérebro do agente (framework, arquétipos, copy, ancoragem, marca, QA). Criado na Fase 2.
+- `Apresentações de Exemplo/` e `Scripts/`: referências originais (somente leitura).
+
+## Sistema de agentes
+- Pacote **Agentes Homens de Preto (MIB)** adaptado em `.claude/`: 12 agentes, 14 skills, templates e o comando `/orq`. Documentação do pacote em `.claude/mib-pacote/`.
+- Ponto de entrada: `/orq <missão>`.
+- **Brain-first:** leia `.claude/brain/INDEX.md`, `preferencias.md` e `status.md` antes de agir. Ao fim de cada missão, registre com a skill `memoria-viva`.
+
+## Fases
+0 PRDs (pronto) → 1 Engenharia reversa das referências → 2 Especificação (`knowledge/`) → 3 Marca, templates e imagens → 4 Engine (CLI) → 5 Estresse e calibração → 6 Sistema web. Nenhuma fase começa sem ordem do dono.
+
+## Guardrails
+- Zero fabricação: números, cases, depoimentos, logos de terceiros e fotos de pessoas reais só vêm dos insumos. Falta → placeholder + Relatório de Pendências.
+- Preços sempre recebidos; valor de ancoragem sem origem → "PROPOSTA — APROVAR".
+- A marca da empresa vendedora é lei; as referências da Full Sales ditam estrutura e acabamento, nunca cores ou fontes.
+- Texto do slide é HTML/CSS (composição híbrida); nada de copy dentro de imagem gerada, exceto Modo B com verificação.
+- Créditos pagos (fal, Recraft, Higgsfield, Claude API): lote ou modelo caro só com confirmação e custo estimado.
+- Insumos de clientes são confidenciais: `casos/` fora do git. Sem segredo no repositório. Sem commit/push sem ordem explícita.
+- Tudo em português do Brasil.

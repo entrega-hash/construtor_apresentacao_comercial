@@ -1,0 +1,55 @@
+{
+  "routes": [
+    {
+      "asset": "block_background",
+      "primary": [
+        "fal"
+      ],
+      "fallback": [
+        "recraft"
+      ]
+    },
+    {
+      "asset": "hero",
+      "primary": [
+        "higgsfield"
+      ],
+      "fallback": [
+        "fal"
+      ]
+    },
+    {
+      "asset": "icon_set",
+      "primary": [
+        "recraft"
+      ],
+      "fallback": [
+        "fal"
+      ]
+    },
+    {
+      "asset": "illustration",
+      "primary": [
+        "recraft"
+      ],
+      "fallback": [
+        "fal"
+      ]
+    },
+    {
+      "asset": "full_image",
+      "primary": [
+        "fal",
+        "recraft"
+      ],
+      "fallbackMode": "hybrid"
+    },
+    {
+      "asset": "background_removal",
+      "primary": [
+        "fal"
+      ],
+      "fallback": []
+    }
+  ]
+}

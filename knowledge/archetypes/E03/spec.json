@@ -1,0 +1,65 @@
+{
+  "versao": "1.0",
+  "codigo": "E03",
+  "nome": "Prova Numérica",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "prova do resultado **da própria empresa vendedora** ou dos sócios com número concreto (vendas, faturamento, crescimento, ROI).",
+  "sinais": "R$ ou % em destaque; print de planilha, dashboard ou gerenciador; setas ou círculos; \"de X para Y\"; período.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "indicador": {
+      "max_caracteres": 26,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "contexto": {
+      "max_caracteres": 75,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "periodo": {
+      "max_caracteres": 35,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "base-de-comparacao": {
+      "max_caracteres": 55,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "numero-central",
+    "prints-esq-numero-dir"
+  ],
+  "imagem": "Usar print ou gráfico derivado de dados próprios. Identificar período e unidade.",
+  "contagem_classificacao_principal": 11,
+  "blocos_observados": [
+    "EMPRESA",
+    "ANCORAGEM"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s005",
+      "render_local": "referencias/render/apt/apt-s005.png",
+      "layout_observado": "prints-esq|numeros-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s003",
+      "render_local": "referencias/render/fsai/fsai-s003.png",
+      "layout_observado": "prints-esq|metricas-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s004",
+      "render_local": "referencias/render/enx/enx-s004.png",
+      "layout_observado": "prints-esq|numero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

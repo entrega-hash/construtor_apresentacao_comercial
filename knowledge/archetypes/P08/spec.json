@@ -1,0 +1,58 @@
+{
+  "versao": "1.0",
+  "codigo": "P08",
+  "nome": "Garantia",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "reversão de risco.",
+  "sinais": "selo; \"garantia de X dias\"; \"devolvemos\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "cobertura": {
+      "max_caracteres": 100,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "condicoes": {
+      "max_caracteres": 83,
+      "min_itens": 0,
+      "max_itens": 4
+    },
+    "prazo": {
+      "max_caracteres": 32,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "selo-e-termos",
+    "garantia-em-destaque"
+  ],
+  "imagem": "Selo simples é opcional. Expor prazo e condições recebidos em texto legível.",
+  "contagem_classificacao_principal": 4,
+  "blocos_observados": [
+    "PRODUTO",
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "enx-s101",
+      "render_local": "referencias/render/enx/enx-s101.png",
+      "layout_observado": "frase-destaque",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s184",
+      "render_local": "referencias/render/fullstack/fullstack-s184.png",
+      "layout_observado": "titulo+texto-esq|selo-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

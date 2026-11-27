@@ -1,0 +1,54 @@
+{
+  "versao": "1.0",
+  "codigo": "E08",
+  "nome": "Mosaico de Conquistas dos Sócios",
+  "bloco_editorial": "EMPRESA",
+  "funcao": "autoridade por status e vivência dos sócios (palcos, viagens, bens, encontros com referências, bastidores pessoais), sem números nem marcos datados.",
+  "sinais": "grade ou mosaico de 4 ou mais fotos reais dos sócios; título do tipo \"conquistas\", \"nossa vida\", ou nenhum texto; logo depois das bios.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 55,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "legendas": {
+      "max_caracteres": 42,
+      "min_itens": 0,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "mosaico-de-fotos",
+    "grade-de-fotos"
+  ],
+  "imagem": "Usar fotos reais dos sócios fornecidas pelo usuário. Evitar credenciais ou marcos como eixo.",
+  "contagem_classificacao_principal": 6,
+  "blocos_observados": [
+    "EMPRESA"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s008",
+      "render_local": "referencias/render/apt/apt-s008.png",
+      "layout_observado": "mosaico-fotos-tela-cheia",
+      "confianca": "media",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s006",
+      "render_local": "referencias/render/fsai/fsai-s006.png",
+      "layout_observado": "mosaico-fotos",
+      "confianca": "media",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s007",
+      "render_local": "referencias/render/enx/enx-s007.png",
+      "layout_observado": "mosaico-fotos",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-# Codebook de arquétipos v0.9 (calibração T5, Fase 1)
+# Codebook de arquétipos v1 (Fase 1)
 
-**v0.9, pronta para revisão no checkpoint C1.** A calibração cobre os 59 slides visíveis do deck `fsai`. Após a aprovação, o codebook será aplicado aos outros 476 slides visíveis (apt, vx, enx, fullstack). A base é o [PRD Estrutural](../../docs/PRD-Estrutural.md) (§4, §7, §8 e §9) e o mapa local dos Scripts (`knowledge/references/mapa-script-deck.md`).
+**v1, consolidada na T6.** As regras calibradas no C1 com 59 slides do FSAI foram aplicadas aos 476 slides restantes. Veja o [catálogo dos 535 slides visíveis](../references/catalogo-slides.md) e as [fichas da biblioteca](README.md). A base é o [PRD Estrutural](../../docs/PRD-Estrutural.md) (§4, §7, §8 e §9) e o mapa local dos Scripts (`knowledge/references/mapa-script-deck.md`).
 
 ## 0. Nota de generalização
 - Um arquétipo descreve a **função do slide no pitch** para qualquer empresa vendedora: o que o slide faz o lead sentir, pensar ou aceitar. Não descreve a Full Sales.
@@ -28,7 +28,7 @@
 | Valor | Critério objetivo |
 |---|---|
 | `alta` | O título ou o texto declara a função, ou a forma canônica é inequívoca (bio com nome e credenciais, "Riscos de fazer sozinho", "Dúvidas?"), e só um código cabe depois de aplicar o "não confundir". |
-| `media` | Dois códigos são plausíveis e a escolha saiu de uma regra deste codebook, ou a função foi inferida pela vizinhança (sem título, texto só na imagem), ou o código é candidato v0.9. Explique em `obs` qual seria a alternativa. |
+| `media` | Dois códigos são plausíveis e a escolha saiu de uma regra deste codebook, ou a função foi inferida pela vizinhança (sem título, texto só na imagem), ou o código é um candidato estrutural. Explique em `obs` qual seria a alternativa. |
 | `baixa` | A função não é clara nem com regra e vizinhança, nenhum código cabe bem ou o slide tem três ou mais leituras. `obs` deve trazer a dúvida. Esses slides vão para a revisão do dono. |
 
 ## 2. Esquema fixo do CSV
@@ -82,7 +82,7 @@ id,deck,pos,pitch,bloco,arquetipo,variante_layout,confianca,texto_em_imagem,tipo
 
 **R4. Downsell**
 - O downsell só existe **depois** da condição especial (F03) do principal e é **outro produto**, com outro nome e outro escopo.
-- O primeiro slide do downsell é **F04**, com `pitch=downsell-1`. Os seguintes usam o código pela função (P02, A03, F01, F03…), com `pitch=downsell-1` e o `bloco` pela função.
+- O primeiro slide do downsell é **F04**, com `pitch=downsell-1` e `bloco=PRODUTO`. Os seguintes usam o código pela função (P02, A03, F01, F03…), com o mesmo `pitch` e o `bloco` pela posição. Numere os próximos produtos alternativos pela ordem de abertura.
 - Uma segunda condição de preço do **mesmo** produto (queda, "Valor Acelerado") **não** é downsell: é F03 com `pitch=principal` e "2ª condição" em `obs`.
 
 **R5. Slide com duas funções.** O código principal é o da função dominante: a que ocupa o título ou a maior área ou hierarquia tipográfica. A função secundária vai em `obs` como `+CÓDIGO (descrição)`. Exemplo: fsai-s060 é A03 com `+A04` (desconto hipotético no rodapé).
@@ -105,7 +105,7 @@ id,deck,pos,pitch,bloco,arquetipo,variante_layout,confianca,texto_em_imagem,tipo
 - **ANCORAGEM → FECHAMENTO:** o primeiro slide com o **preço a pagar** (tabela). Soma de valores e total recebido é ANCORAGEM. Preço de tabela e condição é FECHAMENTO, mesmo se o rótulo disser "valor".
 - **FORA:** divisores e slides sem função de venda. Um divisor que também revela o produto (nome + definição) é P01, não X01.
 
-**R8. Código novo.** Use um código v0.9 candidato só quando nenhum código cabe pela função. Na dúvida, use o código v0 mais próximo com `confianca=media` e descreva em `obs`. Não crie códigos no CSV: códigos fora deste codebook são inválidos.
+**R8. Código novo.** Use um código candidato só quando nenhum código aprovado cabe pela função. Na dúvida, use o código aprovado mais próximo com `confianca=media` e descreva em `obs`. Não crie códigos no CSV: códigos fora deste codebook são inválidos.
 
 **R9. Procedimento por slide.** Siga esta ordem:
 1. Defina o `pitch`.
@@ -183,7 +183,7 @@ Formato: **Função** (1–2 linhas) · **Sinais** (o que se vê) · **Não conf
   - palco ou evento datado como marco → E04.
 - fsai: sem instância no fsai.
 
-**E08 · Mosaico de Conquistas dos Sócios** (novo v0.9 — candidato)
+**E08 · Mosaico de Conquistas dos Sócios** (aprovado no C1)
 - Função: autoridade por status e vivência dos sócios (palcos, viagens, bens, encontros com referências, bastidores pessoais), sem números nem marcos datados.
 - Sinais: grade ou mosaico de 4 ou mais fotos reais dos sócios; título do tipo "conquistas", "nossa vida", ou nenhum texto; logo depois das bios.
 - Não confundir com:
@@ -523,10 +523,11 @@ Justificativa comum: o PRD não tem códigos para slides estruturais, e a classi
 - Ancoragem do fsai: Combos e Pacotes (A03, total recebido) como principal, com Desconto Hipotético (A04) de apoio.
 - Fechamento: F01 → F03 → F03 (2ª condição), sem F02 em slide.
 - [CSV de calibração FSAI](../references/fsai-calibracao.csv) com 59 linhas, na ordem original. Os quatro slides ocultos (s022, s045, s046 e s052) foram excluídos. A cópia operacional está em `referencias/classificacao/fsai.csv`.
-- Para o C1, revise a adoção do candidato E08 (s006 e s008) e a manutenção de C02 em s013 e C08 em s018. X01, X02 e X03 seguem como candidatos sem ocorrência no piloto.
+- O C1 aprovou E08 (s006 e s008) e confirmou C02 em s013 e C08 em s018. X01, X02 e X03 seguem como candidatos sem ocorrência no piloto.
 - A referência apresenta um valor divergente para a integração com CRM (s047 × s060/s061), uma grafia monetária irregular nas duas tabelas e um cabeçalho de CRM reaproveitado no slide de operação humana (s037). As observações do CSV registram essas ocorrências.
 - Conferência do CSV: 59 IDs na ordem da extração, quatro ocultos excluídos, 12 campos por linha, códigos e campos categóricos válidos, 55 classificações de confiança alta e quatro de confiança média.
 
 ## 6. Histórico
 - v0 (PRD §8): 44 códigos.
-- v0.9 (2026-11-26, T5): definições, sinais e regras de decisão. Candidatos: E08, X01, X02, X03. Aguarda C1.
+- v0.9 (2026-11-26, T5): definições, sinais e regras de decisão. Candidatos apresentados: E08, X01, X02 e X03.
+- v1 (2026-11-26, T6) — classificação dos cinco decks, fichas por arquétipo e exemplares locais. E08 adotado. X01–X03 seguem como candidatos estruturais para catalogação.

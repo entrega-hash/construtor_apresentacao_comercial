@@ -1,0 +1,65 @@
+{
+  "versao": "1.0",
+  "codigo": "A03",
+  "nome": "Tabela de Valor (Total Recebido)",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "recapitula cada item com seu valor de mercado e soma (tipo Combos e Pacotes).",
+  "sinais": "lista de entregáveis com R$ por item; \"Total recebido = R$\"; linhas pontilhadas.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "itens": {
+      "max_caracteres": 57,
+      "min_itens": 1,
+      "max_itens": 10
+    },
+    "valores": {
+      "max_caracteres": 26,
+      "min_itens": 1,
+      "max_itens": 10
+    },
+    "total": {
+      "max_caracteres": 29,
+      "min_itens": 1,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "tabela-de-valor",
+    "lista-com-linhas-pontilhadas"
+  ],
+  "imagem": "Usar tabela editável. Somar os itens numericamente e conferir as divergências com o insumo.",
+  "contagem_classificacao_principal": 7,
+  "blocos_observados": [
+    "ANCORAGEM",
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s060",
+      "render_local": "referencias/render/fsai/fsai-s060.png",
+      "layout_observado": "tabela-topo+total+pergunta-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s099",
+      "render_local": "referencias/render/fullstack/fullstack-s099.png",
+      "layout_observado": "lista-e-valores+total+pergunta-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s053",
+      "render_local": "referencias/render/vx/vx-s053.png",
+      "layout_observado": "tabela-grupos+total-rodape",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

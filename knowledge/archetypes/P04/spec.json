@@ -1,0 +1,65 @@
+{
+  "versao": "1.0",
+  "codigo": "P04",
+  "nome": "Bônus",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "item extra marcado como bônus, geralmente com selo e valor.",
+  "sinais": "\"BÔNUS\", selo, \"presente\", \"grátis\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "nome-do-bonus": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "beneficio": {
+      "max_caracteres": 88,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "detalhes": {
+      "max_caracteres": 75,
+      "min_itens": 0,
+      "max_itens": 5
+    },
+    "valor-de-mercado": {
+      "max_caracteres": 26,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "bonus-e-mockup",
+    "grade-de-bonus"
+  ],
+  "imagem": "Usar imagem do item adicional. Reservar o valor para insumo recebido ou proposta marcada.",
+  "contagem_classificacao_principal": 33,
+  "blocos_observados": [
+    "PRODUTO",
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s052",
+      "render_local": "referencias/render/apt/apt-s052.png",
+      "layout_observado": "titulo+bullets+valor-esq|mosaico-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s043",
+      "render_local": "referencias/render/enx/enx-s043.png",
+      "layout_observado": "titulo+texto-esq|material-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s086",
+      "render_local": "referencias/render/fullstack/fullstack-s086.png",
+      "layout_observado": "titulo-topo+grade-2x2-prints",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

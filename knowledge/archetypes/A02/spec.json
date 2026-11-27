@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "A02",
+  "nome": "Valor × Preço",
+  "bloco_editorial": "ANCORAGEM",
+  "funcao": "separa valor (o que se recebe) de preço (o que se paga).",
+  "sinais": "\"VALOR × PREÇO\"; \"quanto vale\" × \"quanto você paga\"; metáfora, como a do apartamento.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "valor": {
+      "max_caracteres": 55,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "preco": {
+      "max_caracteres": 55,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "metafora": {
+      "max_caracteres": 90,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "comparativo-duas-colunas",
+    "metafora-com-hero"
+  ],
+  "imagem": "Construir contraste visual entre valor recebido e preço a pagar. Não inserir preços nessa etapa.",
+  "contagem_classificacao_principal": 6,
+  "blocos_observados": [
+    "ANCORAGEM"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s059",
+      "render_local": "referencias/render/fsai/fsai-s059.png",
+      "layout_observado": "cartoes-lado-a-lado+legendas",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s052",
+      "render_local": "referencias/render/vx/vx-s052.png",
+      "layout_observado": "cards-duplos+legendas-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s061",
+      "render_local": "referencias/render/enx/enx-s061.png",
+      "layout_observado": "comparativo-duas-colunas",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

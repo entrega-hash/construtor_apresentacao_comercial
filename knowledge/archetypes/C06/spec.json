@@ -1,0 +1,60 @@
+{
+  "versao": "1.0",
+  "codigo": "C06",
+  "nome": "Solução (Ilha Sagrada)",
+  "bloco_editorial": "CENARIO",
+  "funcao": "apresenta o caminho certo como fórmula ou ingredientes, ainda **sem** o nome comercial do produto nem os pilares proprietários.",
+  "sinais": "soma ou interseção de componentes (A + B + C); \"o que funciona é…\"; \"não há nada mais…\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "caminho": {
+      "max_caracteres": 95,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "ingredientes": {
+      "max_caracteres": 72,
+      "min_itens": 0,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "solucao-e-hero",
+    "grade-de-ingredientes"
+  ],
+  "imagem": "Usar imagem ilustrativa da lógica da solução. Manter rótulos em HTML.",
+  "contagem_classificacao_principal": 7,
+  "blocos_observados": [
+    "CENARIO",
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s013",
+      "render_local": "referencias/render/apt/apt-s013.png",
+      "layout_observado": "titulo+print-esq|bullets-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s016",
+      "render_local": "referencias/render/fsai/fsai-s016.png",
+      "layout_observado": "titulo-topo+formula-2-diagramas",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s010",
+      "render_local": "referencias/render/enx/enx-s010.png",
+      "layout_observado": "titulo+bullets-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

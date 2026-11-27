@@ -1,0 +1,52 @@
+{
+  "versao": "1.0",
+  "codigo": "M06",
+  "nome": "Hoje × Depois",
+  "bloco_editorial": "METODO",
+  "funcao": "compara o antes e o depois do lead com o método aplicado.",
+  "sinais": "duas colunas \"hoje\" × \"com [método]\"; métricas antes e depois.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "hoje": {
+      "max_caracteres": 72,
+      "min_itens": 2,
+      "max_itens": 6
+    },
+    "depois": {
+      "max_caracteres": 72,
+      "min_itens": 2,
+      "max_itens": 6
+    }
+  },
+  "variantes_layout": [
+    "comparativo-duas-colunas"
+  ],
+  "imagem": "Usar a mesma ordem de resultados e indicadores nos dois lados. Manter contraste legível.",
+  "contagem_classificacao_principal": 2,
+  "blocos_observados": [
+    "METODO",
+    "PRODUTO"
+  ],
+  "referencias": [
+    {
+      "id": "enx-s080",
+      "render_local": "referencias/render/enx/enx-s080.png",
+      "layout_observado": "comparativo-duas-colunas",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "apt-s033",
+      "render_local": "referencias/render/apt/apt-s033.png",
+      "layout_observado": "impacto-esq|alta-performance+print-dir",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

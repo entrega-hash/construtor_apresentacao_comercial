@@ -1,0 +1,64 @@
+{
+  "versao": "1.0",
+  "codigo": "F01",
+  "nome": "Preço Regular",
+  "bloco_editorial": "FECHAMENTO",
+  "funcao": "apresenta o preço de tabela e as formas de pagamento. Pode trazer a recapitulação dos itens ao lado.",
+  "sinais": "\"preço\", \"investimento\", \"valor de tabela\"; R$ do preço; parcelas, setup e mensalidade.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "produto": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "preco-regular": {
+      "max_caracteres": 28,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "parcelamento": {
+      "max_caracteres": 54,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "detalhes": {
+      "max_caracteres": 73,
+      "min_itens": 0,
+      "max_itens": 7
+    }
+  },
+  "variantes_layout": [
+    "preco-e-recapitulacao",
+    "preco-em-destaque"
+  ],
+  "imagem": "Usar dados de preço recebidos. Manter à vista, parcelas e recorrência bem rotulados.",
+  "contagem_classificacao_principal": 9,
+  "blocos_observados": [
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s073",
+      "render_local": "referencias/render/apt/apt-s073.png",
+      "layout_observado": "preco+termos-esq|lista-entregaveis-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fsai-s061",
+      "render_local": "referencias/render/fsai/fsai-s061.png",
+      "layout_observado": "logo-topo+preco-esq|lista-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s066",
+      "render_local": "referencias/render/enx/enx-s066.png",
+      "layout_observado": "comparativo-duas-colunas",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

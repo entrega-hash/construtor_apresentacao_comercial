@@ -1,0 +1,54 @@
+{
+  "versao": "1.0",
+  "codigo": "C01",
+  "nome": "Cenário do Mercado Hoje",
+  "bloco_editorial": "CENARIO",
+  "funcao": "materializa a dor atual do segmento do lead.",
+  "sinais": "\"cenário atual\", \"hoje\", \"empresas sem X\"; 4–10 bullets de problemas; ícone ou código cromático de alerta.",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "dores": {
+      "max_caracteres": 82,
+      "min_itens": 3,
+      "max_itens": 8
+    }
+  },
+  "variantes_layout": [
+    "lista-e-hero",
+    "grade-de-dores"
+  ],
+  "imagem": "Usar ilustração ou ícones que identifiquem as dores. Manter cada dor em texto editável.",
+  "contagem_classificacao_principal": 3,
+  "blocos_observados": [
+    "CENARIO"
+  ],
+  "referencias": [
+    {
+      "id": "fsai-s012",
+      "render_local": "referencias/render/fsai/fsai-s012.png",
+      "layout_observado": "titulo+bullets-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s009",
+      "render_local": "referencias/render/enx/enx-s009.png",
+      "layout_observado": "titulo+bullets-esq|hero-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "fullstack-s027",
+      "render_local": "referencias/render/fullstack/fullstack-s027.png",
+      "layout_observado": "texto-esq|visual-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "versao": "1.0",
+  "codigo": "P07",
+  "nome": "Cereja do Bolo",
+  "bloco_editorial": "PRODUTO",
+  "funcao": "o último entregável, o mais desejável, apresentado com mais impacto (evento, imersão, acesso exclusivo).",
+  "sinais": "posição final entre os entregáveis **e** tratamento visual maior (foto de evento, título maior, \"e não para por aí\", \"exclusivo\").",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "diferencial": {
+      "max_caracteres": 95,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "contexto": {
+      "max_caracteres": 80,
+      "min_itens": 0,
+      "max_itens": 1
+    }
+  },
+  "variantes_layout": [
+    "revelacao-com-hero",
+    "diferencial-com-prova"
+  ],
+  "imagem": "Usar um visual para o diferencial principal. Exibir prova real quando existir.",
+  "contagem_classificacao_principal": 4,
+  "blocos_observados": [
+    "PRODUTO"
+  ],
+  "referencias": [
+    {
+      "id": "fullstack-s186",
+      "render_local": "referencias/render/fullstack/fullstack-s186.png",
+      "layout_observado": "titulo-topo+faixa-centro+foto-base",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "apt-s060",
+      "render_local": "referencias/render/apt/apt-s060.png",
+      "layout_observado": "titulo+promessa-esq|foto-dir",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s048",
+      "render_local": "referencias/render/vx/vx-s048.png",
+      "layout_observado": "titulo+bullets-esq|mosaico-dir",
+      "confianca": "media",
+      "papel": "principal"
+    }
+  ]
+}

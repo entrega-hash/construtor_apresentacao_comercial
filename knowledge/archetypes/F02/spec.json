@@ -1,0 +1,64 @@
+{
+  "versao": "1.0",
+  "codigo": "F02",
+  "nome": "Justificativa da Condição (Economia C.A.F.)",
+  "bloco_editorial": "FECHAMENTO",
+  "funcao": "explica por que existe uma condição especial (decidir hoje economiza custos comerciais, administrativos e financeiros, repassados ao cliente). Pode ocupar 2–3 slides (R3).",
+  "sinais": "\"economia\", \"decisão hoje\", custos listados, \"repassamos\".",
+  "selecionavel_no_pitch": true,
+  "estado": "arquetipo-comercial",
+  "copy": {
+    "titulo": {
+      "max_caracteres": 62,
+      "min_itens": 1,
+      "max_itens": 1
+    },
+    "marcos": {
+      "max_caracteres": 48,
+      "min_itens": 2,
+      "max_itens": 5
+    },
+    "justificativa": {
+      "max_caracteres": 100,
+      "min_itens": 0,
+      "max_itens": 1
+    },
+    "custos": {
+      "max_caracteres": 64,
+      "min_itens": 0,
+      "max_itens": 5
+    }
+  },
+  "variantes_layout": [
+    "linha-do-tempo-progressiva",
+    "comparativo-de-cenarios"
+  ],
+  "imagem": "Reusar o mesmo eixo nos passos. Explicar os custos e o repasse conforme o insumo.",
+  "contagem_classificacao_principal": 18,
+  "blocos_observados": [
+    "FECHAMENTO"
+  ],
+  "referencias": [
+    {
+      "id": "apt-s074",
+      "render_local": "referencias/render/apt/apt-s074.png",
+      "layout_observado": "titulo-topo+linha-tempo-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "vx-s062",
+      "render_local": "referencias/render/vx/vx-s062.png",
+      "layout_observado": "titulo-topo+linha-tempo-centro",
+      "confianca": "alta",
+      "papel": "principal"
+    },
+    {
+      "id": "enx-s068",
+      "render_local": "referencias/render/enx/enx-s068.png",
+      "layout_observado": "titulo-topo+linha-tempo",
+      "confianca": "alta",
+      "papel": "principal"
+    }
+  ]
+}
