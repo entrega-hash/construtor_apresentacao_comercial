@@ -3,7 +3,7 @@
 Sistema que recebe insumos de uma empresa vendedora (transcrições, mapas mentais, site, redes,
 produtos, preços e manual da marca) e monta sozinho a apresentação comercial High Ticket de um
 produto: PDF de slides-imagem 4K no framework **Empresa → Cenário → Método → Produto →
-Ancoragem → Fechamento**, na identidade visual da empresa vendedora.
+Ancoragem → Preço regular → Razão para a queda → Preço para fechar**, na identidade visual da empresa vendedora.
 
 ## Fontes de verdade
 - `docs/PRD-Estrutural.md`: o que o sistema faz (aprovado em 26/11/2026).

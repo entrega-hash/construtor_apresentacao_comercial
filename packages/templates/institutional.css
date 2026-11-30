@@ -1,0 +1,75 @@
+.slide:has(.institutional) .slide-header {
+  position: absolute;
+  z-index: 3;
+  inset: 48px 95px auto;
+  height: 93px;
+  border: 0;
+}
+.slide:has(.institutional) .slide-header .slide-logo { justify-content: start; }
+.slide:has(.institutional) .slide-header > .slide-label { display: none; }
+.slide:has(.institutional:is([data-kind="capa"],[data-kind="mosaico"])) .slide-header { display: none; }
+.institutional { position: absolute; inset: 0; isolation: isolate; }
+.institutional-backdrop, .institutional-shade { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; }
+.institutional-backdrop { object-fit: cover; }
+.institutional-shade { background: linear-gradient(90deg,#0c1317f5,#0c131786 52%,#0c13173b 94%); }
+
+.institutional-brand { position: absolute; inset: 0 90px; display: flex; gap: 49px; align-items: center; }
+.institutional-brand img { display: block; object-fit: contain; width: 208px; height: 225px; flex: none; }
+.slide .institutional-brand h1 { font-size: 143px; line-height: 1; max-width: 1350px; }
+.institutional-rule { display: block; width: 92px; height: 6px; margin-bottom: 26px; background: var(--slide-accent); }
+
+.institutional-promise { position: absolute; inset: 207px auto auto 95px; width: 1100px; }
+.slide .institutional-promise h1 {
+  font-size: 83px; line-height: 1.10; max-width: 100%; text-wrap: balance;
+}
+.institutional-promise em { color: var(--slide-accent-text); font-style: normal; }
+.institutional-support {
+  position: absolute; inset: 705px 100px auto 95px; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 76px;
+  list-style: none; font-size: 33px; line-height: 1.34;
+}
+.institutional-support li::before { content: ""; display: block; width: 37px; height: 5px; margin-bottom: 22px; background: var(--slide-accent); }
+.institutional-support li p { margin-top: 10px; font-size: 26px; color: var(--slide-muted); }
+
+.institutional-mosaic { position: absolute; inset: 0; background: var(--slide-background); }
+.institutional-photo { position: relative; display: grid; place-items: center; margin: 0; overflow: hidden; }
+.institutional-photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.institutional-photo[data-placeholder] {
+  color: var(--slide-muted);
+  background: radial-gradient(ellipse at 37% 24%,color-mix(in srgb,var(--slide-surface) 80%,white 20%),var(--slide-surface) 78%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--slide-accent) 27%,var(--slide-surface));
+  align-content: center;
+  gap: 13px;
+}
+.institutional-photo svg { width: 52px; height: 45px; stroke: var(--slide-accent-text); stroke-width: 1.1; fill: none; }
+.institutional-photo figcaption { padding: 0 20px; text-align: center; font: 500 23px/1.17 var(--body-font); }
+.institutional-photo figcaption small { display: block; font-size: 15px; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 9px; color: var(--slide-accent-text); }
+.institutional-mosaic .institutional-photo { position: absolute; }
+.institutional-mosaic .institutional-photo:nth-child(1) { inset: 0 57.2% 48.7% 0; }
+.institutional-mosaic .institutional-photo:nth-child(2) { inset: 0 38.1% 48.7% 42.8%; }
+.institutional-mosaic .institutional-photo:nth-child(3) { inset: 51.3% 60.2% 0 0; }
+.institutional-mosaic .institutional-photo:nth-child(4) { inset: 51.3% 38.1% 0 39.8%; }
+.institutional-mosaic .institutional-photo:nth-child(5) { inset: 0 0 63.4% 61.9%; }
+.institutional-mosaic .institutional-photo:nth-child(6) { inset: 36.6% 0 30.9% 61.9%; }
+.institutional-mosaic .institutional-photo:nth-child(7) { inset: 69.1% 0 0 61.9%; }
+.slide .institutional-mosaic h1 {
+  position: absolute; left: 44px; bottom: 34px; padding: 11px 18px;
+  background: #101010df; color: white; font: 500 20px/1.1 var(--body-font);
+}
+
+.institutional-history { position: absolute; inset: 207px auto auto 95px; width: 908px; }
+.slide .institutional-history h1 { font-size: 84px; text-transform: uppercase; }
+.institutional-history ul {
+  list-style: none; padding: 0; margin: 50px 0 0; display: grid; gap: 28px;
+  font-size: 34px; line-height: 1.3;
+}
+.institutional-history li { position: relative; padding-left: 33px; }
+.institutional-history li::before {
+  content: ""; display: block; position: absolute; top: .45em; left: 0; width: 12px; height: 12px; background: var(--slide-accent);
+}
+.institutional-history li p { margin-top: 3px; font-size: 26px; color: var(--slide-muted); }
+.institutional-history .institutional-history-note { margin: 46px 0 0; border-top: 1px solid var(--slide-line); padding-top: 20px; font-size: 23px; color: var(--slide-muted); }
+.institutional-strip {
+  position: absolute; inset: 105px 94px 96px 57%; display: grid; grid-template-rows: repeat(3,1fr); gap: 18px;
+}
+.institutional-strip .institutional-photo { border: 3px solid var(--slide-accent); min-height: 0; }

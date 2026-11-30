@@ -75,15 +75,41 @@ Para um mockup 3D, informe `arte.cena3d.imagem` e `arte.cena3d.superficie` com o
 
 Para a entrega autônoma, prepare o roteiro editorial completo sem `--draft` e execute `pnpm engine deliver --run runs/roteiro --out runs/entrega`. A engine exige `roteiroEditorial.quadroComercial`, com `modo` (`documentado` ou `simulado`), `itens` em `{ nome, centavos }`, `tabela` e `naReuniao` em centavos e `hipotesePercentual`. Use `pagamentoTabela` em `{ entrada, parcelas, valorParcela }` quando houver parcelamento. A sequência é A01 → A02 → A03 (`pricing-table`) → A04 → F01 → F02 em duas ou três etapas → F03 (`rate-compare`). A engine cruza os itens com os títulos dos entregáveis, confere a soma, o parcelamento e a diferença de preços e exige que um cenário simulado esteja identificado nos slides comerciais.
 
+Quando a fonte documentar uma âncora monetária única, use `modo: "documentado"` e `ancoraDireta` em centavos em lugar de `itens`. Informe o montante e a explicação em A03 e use A04 para confirmar aderência. A hipótese percentual é opcional nessa rota. Registre a data e a vigência das referências nos insumos e nas telas comerciais se forem históricos.
+
 Quando a direção de arte usar a estrutura comercial Full Stack como base, informe `arte.referencia: "full-stack"` em A03, A04, F01, F02 e F03. A03 usa lista com linhas de guia e total destacado no rodapé. F01 coloca preço e forma de pagamento à esquerda e entregas à direita. F02 usa três telas com `arte.etapa` 1, 2 e 3 para revelar os custos e o desconto. F03 compara o preço regular e a condição aceleradora em dois painéis contrastantes. Todos os slides do gabarito usam as cores e fontes de `briefing.marca.theme` do cliente. Use `copy.parcela` e `copy.entrada` em F01 e F03 se a tabela tiver parcelamento. A engine confere a concordância entre os dois slides.
 
-Para uma oferta documentada em que a reserva integra o preço, use `quadroComercial: { modo: "documentado", tabela, reserva }` em centavos. Use A03 para listar os componentes do valor, A04 para o pacto, F01 para o total, F02 para as três etapas de agendamento e F03 para comparar total e reserva. O sistema calcula o saldo e confere os valores exibidos.
+O comando `deliver` valida também a integridade de Empresa, Cenário, Dúvidas?, Quanto vale?, Valor × Preço, âncora monetária, preço regular, razão em três etapas e comparativo final. Use `roteiroEditorial.frameworkRigoroso: true` para antecipar essa validação no `prepare`. As rotas assistidas históricas ainda leem quadros comerciais de preço único ou de reserva.
+
+Na produção integral, forneça `briefing.marca.direcaoArte` com o CSS local da marca. O arquivo entra no digest da revisão e carrega depois das composições-base. Use `arte.cenario` com `"inferno"` (C02), `"ceu"` (C06) e `"riscos"` (C04). Os três usam `arte.fundo` e `tom: "dark"`. Céu usa introdução em `copy.texto`; riscos exige seis títulos, seis ícones e a consequência em `copy.nota`. A composição comum fixa as posições. O CSS da marca define o acabamento.
+
+As quatro primeiras telas usam `arte.abertura` em ordem `capa` (E01), `promessa` (E01), `mosaico` (E08) e `trajetoria` (E04). A capa usa só `copy.titulo`, igual a `briefing.marca.theme.brandName`. A promessa usa `arte.fundo` e três `copy.titulos`. Mosaico e trajetória recebem respectivamente sete e três itens em `arte.fotos`. Cada item tem `rotulo` e, quando disponível, `imagem: { src, alt }`. Um item com apenas o rótulo renderiza a posição reservada.
+
+Para uma execução assistida documentada em que a reserva integra o preço, use `quadroComercial: { modo: "documentado", tabela, reserva }` em centavos. Use A03 para listar os componentes do valor, A04 para o pacto, F01 para o total, F02 para as três etapas de agendamento e F03 para comparar total e reserva. O sistema calcula o saldo e confere os valores exibidos.
+
+O quadro de preço único `{ modo: "documentado", tabela, semCondicaoEspecial: true }` permanece disponível para leitura de execuções assistidas históricas. Na entrega autônoma integral, busque uma condição documentada ou obtenha autorização para uma simulação explicitamente identificada. Cada preço exibido exige uma fonte literal.
 
 Informe `briefing.marca.logoFundoClaro` com a versão oficial transparente para slides claros. Os demais slides usam `briefing.marca.logo`. Para a visão geral do método, use `layout: "method-wheel"` com os títulos em `copy.titulos`, as descrições em `copy.detalhes` e o tema central em `copy.centro`. Em uma tela de foco, use `arte.etapa` para destacar o setor e `copy.texto` para explicá-lo. Use `"method-flow"` para etapas com ícones ligados por setas. Em focos e fluxos, `visual` mostra uma cena, tela ou documento vinculado à explicação. Nos mockups de entrega, `arte.demonstracao: true` usa `arte.objeto`, uma cena em `visual` e quatro `copy.mockupCampos` para compor um artefato preenchido, marcado como exemplo fictício.
 
 Use `prepare --draft` e `preview` quando o material estiver pronto para revisão, mas houver divergência sobre a vigência de uma oferta. Toda moeda e todo percentual exibidos no roteiro editorial exigem valores correspondentes nos trechos de origem do próprio slide.
 
 O comando de composição direta `pnpm engine render --slides caminho/slides.json --out runs/meu-render` continua disponível para testes com slides já preparados. Para escolher o navegador, use `--browser` ou `ENGINE_CHROME`. Para escolher o Python, use `ENGINE_PYTHON`.
+
+## Script do closer
+
+Use `roteiroCloser` no nível raiz do caso para exportar as três partes do [roteiro](../../knowledge/roteiro-closer.md) e o mapa de slides. O campo aceita um objeto ou um caminho relativo para o JSON. O objeto tem `contexto` e `etapas`. Cada etapa tem `fala`, `conducao` e, quando houver referência visual, `slides: [primeiro, último]`. As chaves são:
+
+- Apresentação: `abertura`, `situacao`, `problema`, `implicacao`, `necessidade`, `gap`, `pitch`, `produto`, `ancoragem`.
+- Fechamento Parte 1: `rota`, `regular`, `razao`, `condicao`.
+- Fechamento Parte 2: `negociacao`, `objecoes`, `aceite`, `formalizacao`, `decisor`, `seguimento`.
+
+O preparo verifica as etapas, os intervalos e a presença dos valores monetários no deck. Para revisar uma entrega existente sem renderizar o deck de novo, forneça como `--script` esse mesmo objeto em um JSON próprio:
+
+```powershell
+pnpm engine closer --deck runs/caso/entrega/deck.json --script runs/caso/roteiro-closer.json --out runs/caso/roteiro-conferido
+```
+
+O comando usa o PDF leve ao lado de `deck.json` e exporta o roteiro em PDF e Markdown. Entregas históricas que ainda usam o formato anterior continuam exportando o mapa de slides.
 
 ## Calibração
 

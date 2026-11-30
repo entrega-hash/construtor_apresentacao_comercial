@@ -12,7 +12,7 @@ const icons = [
   "M10 8h28v34H10zM16 18l2 2 4-5m-6 15 2 2 4-5m5-8h6m-6 12h6",
 ];
 
-function Icon({ index }: { index: number }) {
+export function Icon({ index }: { index: number }) {
   return <svg viewBox="0 0 48 48" aria-hidden="true"><path d={icons[index % icons.length]} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 

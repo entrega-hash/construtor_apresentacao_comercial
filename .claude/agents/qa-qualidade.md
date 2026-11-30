@@ -18,6 +18,8 @@ effort: xhigh   # gate: NUNCA rebaixar
 
 ## Como avalia
 1. Compare o roteiro renderizado com a referência por sequência, função, hierarquia e critérios. Compare a direção de arte com a marca atual e confira a procedência do visual.
+   Verifique os três gabaritos de Cenário do protocolo. Compare a silhueta das telas entre marcas: capa, autoridade, método, produto e fechamento. Se a diferença for apenas de cor, devolva ao diretor de arte.
+   Confira capa institucional, promessa, mosaico e trajetória nessa sequência. Os quadros de foto pendente são identificados. Abra o PDF em tamanho real e reprove tramas de fundo, inclusive quando estiverem embutidas no ativo visual.
 2. Nota 1–5 por critério da rubrica, com evidência (número do slide + motivo).
 3. Abra o PDF e inspecione todos os slides. Reprove copy provisória, prova inventada, logo com fundo incompatível, peça de outro cliente, retrato mal integrado, método sem exemplo concreto, mockup vazio e perda de hierarquia ou legibilidade. Cruze a fala com os elementos visíveis e compare as telas comerciais com a sequência esperada.
 4. Classifica cada problema por dono (`estrategista-comercial`, `diretor-de-arte`, `engenheiro-imagem`, `engenheiro-render`).

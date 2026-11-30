@@ -2,6 +2,12 @@
 @import url("fullstack-commercial.css");
 @import url("method-diagram.css");
 @import url("delivery-demonstration.css");
+@import url("scenario.css");
+@import url("institutional.css");
+
+@media print {
+  [data-layout-guide] { display: none !important; }
+}
 
 @page {
   size: 1920px 1080px;

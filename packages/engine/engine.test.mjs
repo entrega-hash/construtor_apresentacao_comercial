@@ -9,8 +9,79 @@ import { criteria, evaluateCorpus } from "./evaluate.mjs";
 import { extractSemanticBriefing, validateSemanticBriefing } from "./llm/brief.mjs";
 import { draftBriefing } from "./proposal.mjs";
 import { sha256 } from "./sources.mjs";
+import { formatCloserScript, validateCloserScript } from "./closer-script.mjs";
 import { planEditorial } from "./editorial.mjs";
-import { checkCommercialFramework } from "./commercial-framework.mjs";
+import { checkCommercialFramework, checkFrameworkCompleteness } from "./commercial-framework.mjs";
+
+test("roteiro do closer exige as três partes, referências válidas e valores do deck", () => {
+  const keys = "abertura situacao problema implicacao necessidade gap pitch produto ancoragem rota regular razao condicao negociacao objecoes aceite formalizacao decisor seguimento".split(" ");
+  const deck = [{ archetype: "F01", copy: { valor: "R$ 9.200,00" } }, { archetype: "F03", copy: { detalhes: ["R$ 8.000,00"] } }];
+  const script = { contexto: "Teste local.", etapas: Object.fromEntries(keys.map((key) =>
+    [key, { fala: "Qual é sua prioridade?", conducao: "Escute e anote." }])) };
+  script.etapas.regular = { fala: "O preço regular é R$ 9.200.", conducao: "Aguarde a resposta.", slides: [1, 1] };
+  assert.doesNotThrow(() => validateCloserScript(script, deck));
+  const markdown = formatCloserScript(script).join("\n");
+  assert.match(markdown, /Apresentação[\s\S]*Parte 1[\s\S]*Parte 2[\s\S]*Mapa de slides/);
+  script.etapas.regular.slides = [1, 3];
+  assert.throws(() => validateCloserScript(script, deck), /intervalo de slides/);
+  script.etapas.regular.slides = [1, 1];
+  script.etapas.condicao.fala = "A condição é R$ 7.000.";
+  assert.throws(() => validateCloserScript(script, deck), /valores da oferta/);
+  script.etapas.condicao.fala = "A condição é R$ 9.200.";
+  assert.throws(() => validateCloserScript(script, deck), /valores da oferta/);
+  delete script.etapas.condicao;
+  assert.throws(() => validateCloserScript(script, deck), /Preencha a fala e a condução/);
+});
+
+test("entrega direta exige os oito momentos e seus slides indispensáveis", () => {
+  const planned = {
+    Empresa: ["E01", "E01", "E08", "E04", "E02"], Cenário: ["C01", "C02", "C06", "C04", "C05"],
+    Método: ["M02"], Produto: ["P01", "P02", "P09"], Ancoragem: ["A01", "A02", "A03", "A04"],
+    Fechamento: ["F01", "F02", "F02", "F02", "F03"],
+  };
+  const beats = Object.entries(planned).flatMap(([block, codes]) => codes.map((archetype) => ({ block, archetype })));
+  const titles = { P09: "Dúvidas?", A01: "Quanto vale?", A02: "Valor × Preço" };
+  const layouts = { M02: "method-wheel", F01: "offer", F03: "rate-compare" };
+  const scenarios = { C02: "inferno", C06: "ceu", C04: "riscos" };
+  const institutional = ["capa", "promessa", "mosaico", "trajetoria"];
+  let step = 0;
+  const slides = beats.map(({ archetype }, index) => ({
+    archetype,
+    layoutVariant: layouts[archetype],
+    assets: { destaque: { src: "prova.png" }, fundo: { src: "fundo.png" } },
+    copy: { titulo: titles[archetype] ?? "Programa", valor: "R$ 30.000,00", titulos: ["Escopo"], texto: "Detalhe" },
+    art: { reference: "full-stack", step: archetype === "F02" ? ++step : undefined, scenario: scenarios[archetype], institutional: institutional[index] },
+  }));
+  const commercial = { total: 3_000_000, naReuniao: 750_000 };
+  assert.deepEqual(checkFrameworkCompleteness(slides, beats, commercial), []);
+  for (const [missing, message] of [["E08", /mosaico fotográfico/], ["C06", /inferno, céu/],
+    ["A02", /Valor × Preço/], ["F02", /três telas de razão/]]) {
+    const index = beats.findIndex(({ archetype }) => archetype === missing);
+    assert.match(checkFrameworkCompleteness(
+      slides.filter((_, i) => i !== index), beats.filter((_, i) => i !== index), commercial,
+    ).join(" "), message);
+  }
+  assert.match(checkFrameworkCompleteness(slides, beats, { ...commercial, total: undefined }).join(" "), /ancoragem monetária/);
+  slides.find(({ archetype }) => archetype === "C04").art.scenario = undefined;
+  assert.match(checkFrameworkCompleteness(slides, beats, commercial).join(" "), /gabaritos de composição/);
+  slides.find(({ archetype }) => archetype === "F01").copy.titulo = "Preço de tabela";
+  assert.match(checkFrameworkCompleteness(slides, beats, commercial).join(" "), /preço e escopo/);
+});
+
+test("oferta documentada de preço único preserva a ancoragem qualitativa", () => {
+  const quadro = { modo: "documentado", tabela: 10_000_000, semCondicaoEspecial: true };
+  const slides = ["A01", "A02", "A03", "A04", "F01", "F02", "F03"].map((arquetipo, i) => ({
+    arquetipo, bloco: i < 4 ? "Ancoragem" : "Fechamento", layout: "cards", copy: { titulo: "Escopo documentado" },
+  }));
+  for (const i of [4, 6]) slides[i].copy.valor = "R$ 100.000,00";
+  assert.deepEqual(checkCommercialFramework(quadro, slides).errors, []);
+  assert.match(checkCommercialFramework({ ...quadro, naReuniao: 9_000_000 }, slides).errors[0], /apenas o preço/);
+  slides[3].pacto = "Aceitaria se houvesse 10% de desconto?";
+  assert.match(checkCommercialFramework(quadro, slides).errors[0], /ancoragem qualitativa/);
+  delete slides[3].pacto;
+  slides[6].copy.valor = "R$ 90.000,00";
+  assert.match(checkCommercialFramework(quadro, slides).errors[0], /preço documentado/);
+});
 
 const docs = [{ id: "reuniao", text: "O programa Liderar reúne gerentes de lojas." }];
 const ref = { documento: "reuniao", trecho: docs[0].text };
@@ -21,6 +92,27 @@ const reply = {
   ],
   provas: [], entregaveis: [],
 };
+
+test("âncora direta documentada usa a referência inteira sem inventar valores por entrega", () => {
+  const slides = [
+    { arquetipo: "A01", bloco: "Ancoragem", copy: {} },
+    { arquetipo: "A02", bloco: "Ancoragem", copy: {} },
+    { arquetipo: "A03", bloco: "Ancoragem", layout: "pricing-table", copy: { valor: "R$ 60.000,00", texto: "Referência do onboarding." } },
+    { arquetipo: "A04", bloco: "Ancoragem", copy: {} },
+    { arquetipo: "F01", bloco: "Fechamento", copy: { valor: "R$ 48.000,00" } },
+    { arquetipo: "F02", bloco: "Fechamento", copy: {} },
+    { arquetipo: "F02", bloco: "Fechamento", copy: { valor: "R$ 6.000,00" } },
+    { arquetipo: "F03", bloco: "Fechamento", layout: "rate-compare",
+      copy: { detalhes: ["R$ 48.000,00", "R$ 42.000,00"], texto: "Diferença de R$ 6.000,00." } },
+  ];
+  const quadro = { modo: "documentado", ancoraDireta: 6_000_000, tabela: 4_800_000, naReuniao: 4_200_000 };
+  assert.deepEqual(checkCommercialFramework(quadro, slides).errors, []);
+  assert.ok(checkCommercialFramework({ ...quadro, modo: "simulado" }, slides).errors.length);
+  assert.ok(checkCommercialFramework({ ...quadro, ancoraDireta: 6_100_000 }, slides).errors.length);
+  assert.ok(checkCommercialFramework({ ...quadro, itens: [] }, slides).errors.length);
+  slides[2].copy.titulos = ["Parcela sem valor documentado"];
+  assert.ok(checkCommercialFramework(quadro, slides).errors.length);
+});
 
 test("quadro comercial valida ancoragem, tabela, C.A.F. e condição na reunião", () => {
   const quadro = {
@@ -90,8 +182,10 @@ test("roteiro editorial exige visual por entregável e fonte para preço exibido
   product.arte = { objeto: "parecer", fundo: { src: "package.json", alt: "Ativo de teste" } };
   Object.assign(product.copy, { mockupTitulo: "Plano de trabalho", mockupCampos: ["Objetivos", "Próximos passos"] });
   commercial.copy.valor = "R$ 4.500,00";
+  product.pacto = "Esta é a próxima prioridade?";
   assert.deepEqual(result().missing, []);
   assert.equal(result().plan[3].fala, product.fala);
+  assert.equal(result().plan[3].pact, product.pacto);
   assert.equal(result().deck.slides[3].art.object, "parecer");
   assert.equal(result().deck.slides[3].assets.fundo.alt, "Ativo de teste");
   const corners = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]];

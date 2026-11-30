@@ -1,8 +1,11 @@
 import { copyFileSync, constants, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { ingest, readJson, sha256 } from "./sources.mjs";
+import { ingest, localFile, readJson, sha256 } from "./sources.mjs";
 import { applyCopyEdits, applySlideOrder, planCase } from "./briefing.mjs";
 import { planEditorial } from "./editorial.mjs";
+import { checkFrameworkCompleteness } from "./commercial-framework.mjs";
+
+import { formatCloserScript, validateCloserScript } from "./closer-script.mjs";
 
 const json = (value) => JSON.stringify(value, null, 2) + "\n";
 const fileHash = (path) => sha256(readFileSync(path));
@@ -26,6 +29,7 @@ function formatReview(result, digest) {
   return [
     `# Revisão · ${result.deck.title}`, "", `Digest desta versão \`${digest}\`.`, "",
     ...(result.draft ? ["Prévia interna para revisão. Prepare uma nova execução com as condições confirmadas para aprovar.", ""] : []),
+    ...(result.closerScript ? formatCloserScript(result.closerScript).slice(0, -2) : []),
     "## Identidade visual", "", `- Marca · ${first.theme.brandName}`,
     `- Logo · ${first.assets.logo.src}`,
     ...(result.brandBoard ? [`- Brand Board · ${result.brandBoard}`] : []),
@@ -54,8 +58,20 @@ export function prepareCase(casePath, runPath, { draft = false } = {}) {
     applySlideOrder(result, data.ordem);
   }
   const sourceRefs = docs.map(({ path, sha256 }) => ({ path, sha256 }));
+  if (data.roteiroCloser != null && !result.missing.length) {
+    try {
+      const path = typeof data.roteiroCloser === "string" ? localFile(base, data.roteiroCloser) : null;
+      const script = path ? readJson(path) : data.roteiroCloser;
+      validateCloserScript(script, result.deck.slides);
+      result.closerScript = script;
+      if (path) sourceRefs.push({ path, sha256: fileHash(path) });
+    } catch (error) {
+      result.missing.push(error.message);
+    }
+  }
   const assetPaths = result.missing.length ? [] : [
     ...(result.brandBoard ? [result.brandBoard] : []),
+    ...(result.deck.designStylesheet ? [result.deck.designStylesheet] : []),
     ...result.deck.fonts.map((font) => font.src),
     ...result.deck.slides.flatMap((slide) => Object.values(slide.assets).flat().filter(Boolean).map((asset) => asset.src)),
   ];
@@ -106,6 +122,9 @@ export function deliveryRun(runPath) {
     throw new Error("A entrega direta requer um roteiro editorial completo.");
   }
   if (!snapshot.commercialFramework) throw new Error("A entrega direta requer a sequência completa de ancoragem, preço de tabela, justificativa e fechamento.");
+  if (!snapshot.deck.designStylesheet) throw new Error("A entrega direta requer uma direção de arte própria da marca.");
+  const gaps = checkFrameworkCompleteness(snapshot.deck.slides, snapshot.plan, snapshot.commercialFramework);
+  if (gaps.length) throw new Error(gaps.join(" "));
   return snapshot;
 }
 
@@ -151,11 +170,15 @@ export function closerNotes(snapshot) {
   });
 }
 
-export function exportNotes(snapshot, output) {
+export function closerMarkdown(snapshot) {
   const notes = closerNotes(snapshot).flatMap(({ slide, block, objetivo, pontoDeApoio, pacto, segundos }) =>
-    [`## Slide ${slide} · ${block}`, "", objetivo, "", `Ponto de apoio · ${pontoDeApoio}`, `Tempo estimado · ${segundos} s`,
+    [`##${snapshot.closerScript ? "#" : ""} Slide ${slide} · ${block}`, "", objetivo, "", `Ponto de apoio · ${pontoDeApoio}`, `Tempo estimado · ${segundos} s`,
       ...(pacto ? ["", `Pacto · ${pacto}`] : []), ""]);
-  writeFileSync(join(output, "roteiro-do-closer.md"), ["# Roteiro do closer", "", ...notes].join("\n"), { flag: "wx" });
+  return ["# Roteiro do closer", "", ...(snapshot.closerScript ? formatCloserScript(snapshot.closerScript) : []), ...notes].join("\n");
+}
+
+export function exportNotes(snapshot, output) {
+  writeFileSync(join(output, "roteiro-do-closer.md"), closerMarkdown(snapshot), { flag: "wx" });
   writeFileSync(join(output, "pendencias.md"), ["# Pendências e observações", "", ...snapshot.warnings.map((item) => `- ${item}`), ""].join("\n"), { flag: "wx" });
   writeFileSync(join(output, "deck.json"), json({ version: 1, ...snapshot.deck, plan: snapshot.plan, quality: "qa.json",
     ...(snapshot.draft ? { draft: true } : {}) }), { flag: "wx" });

@@ -1,12 +1,13 @@
 import { existsSync } from "node:fs";
 import { localFile } from "./sources.mjs";
-import { checkCommercialFramework } from "./commercial-framework.mjs";
+import { checkCommercialFramework, checkFrameworkCompleteness } from "./commercial-framework.mjs";
 
 const blocks = ["Empresa", "Cenário", "Método", "Produto", "Ancoragem", "Fechamento"];
 const layouts = new Set(["hero", "statement", "split", "cards", "timeline", "mockup", "offer", "people", "pricing-table", "rate-compare", "method-wheel", "method-flow"]);
 const mockups = new Set(["documento", "quadro", "tela"]);
 const artVariants = new Set(["retrato", "comparativo", "colunas", "lista", "pilares", "etapa", "condicoes"]);
 const artMotifs = new Set(["arcos", "grade", "eixo"]);
+const institutionalCodes = { capa: "E01", promessa: "E01", mosaico: "E08", trajetoria: "E04" };
 const artObjects = new Set(["parecer", "peticao", "precedentes", "memorial", "painel", "preparo", "consulta", "orientacao"]);
 const textLimits = { titulo: 98, chamada: 75, texto: 290, nota: 200, valor: 42, mockupTitulo: 52, parcela: 42, entrada: 66, centro: 40 };
 const listLimits = { titulos: 61, detalhes: 175, mockupCampos: 57 };
@@ -36,6 +37,7 @@ export function planEditorial(data, documents, base) {
   const sources = new Map(documents.map(({ id, text }) => [id, normalize(text)]));
   const plan = [];
   const deck = { title: titulo, fonts: [], slides: [] };
+  if (marca.direcaoArte) deck.designStylesheet = localFile(base, marca.direcaoArte);
   const asset = (value) => ({ ...value, src: localFile(base, value.src) });
   const logo = asset(marca.logo);
   const lightLogo = marca.logoFundoClaro ? asset(marca.logoFundoClaro) : logo;
@@ -74,9 +76,32 @@ export function planEditorial(data, documents, base) {
         (arte.motivo != null && !artMotifs.has(arte.motivo)) ||
         (arte.objeto != null && (!artObjects.has(arte.objeto) || layout !== "mockup"))) fail("revise a direção de arte do slide");
       if (arte.etapa != null && (!Number.isInteger(arte.etapa) || arte.etapa < 1 || arte.etapa > 5)) fail("use uma etapa entre 1 e 5");
-      if (arte.referencia != null && (arte.referencia !== "full-stack" || !["A03", "A04", "F01", "F02", "F03"].includes(arquetipo) ||
+      if (arte.enfase != null && (!short(arte.enfase, 55) || !copy?.titulo?.includes(arte.enfase))) fail("alinhe a ênfase ao título");
+      if (arte.abertura != null) {
+        const photoCount = { mosaico: 7, trajetoria: 3 }[arte.abertura];
+        const photos = arte.fotos;
+        if (!Object.hasOwn(institutionalCodes, arte.abertura) || institutionalCodes[arte.abertura] !== arquetipo ||
+          bloco !== "Empresa" || tom !== "dark" ||
+          (arte.abertura === "capa" && (copy?.titulo !== marca.theme.brandName || Object.keys(copy ?? {}).length !== 1)) ||
+          (arte.abertura === "promessa" && (!arte.fundo || copy?.titulos?.length !== 3)) ||
+          (arte.abertura === "trajetoria" && !copy?.titulos?.length)) {
+          fail("siga a composição institucional prevista para esta tela");
+        }
+        if (photoCount && (!Array.isArray(photos) || photos.length !== photoCount || fotosInvalidas(photos))) {
+          fail("preencha as posições do mosaico ou trajetória com fotos ou espaços identificados");
+        }
+      }
+      if (arte.cenario != null) {
+        const expected = { C02: "inferno", C06: "ceu", C04: "riscos" }[arquetipo];
+        if (arte.cenario !== expected || bloco !== "Cenário" || tom !== "dark" || !arte.fundo ||
+          (arte.cenario === "riscos" ? copy?.titulos?.length !== 6 || !copy.nota || !arte.icones
+            : !copy?.titulos?.length || (arte.cenario === "ceu" && !copy.texto))) {
+          fail("use o gabarito de cenário, fundo da marca e conteúdo completo");
+        }
+      }
+      if (arte.referencia != null && (arte.referencia !== "full-stack" || !["A02", "A03", "A04", "F01", "F02", "F03"].includes(arquetipo) ||
         (arquetipo === "F02" && ![1, 2, 3].includes(arte.etapa)))) fail("use o layout Full Stack na ancoragem, tabela, etapas de C.A.F. ou condição especial");
-      if (arte.icones != null && (!["method-wheel", "method-flow"].includes(layout) || !Array.isArray(arte.icones) ||
+      if (arte.icones != null && (!(["method-wheel", "method-flow"].includes(layout) || arte.cenario === "riscos") || !Array.isArray(arte.icones) ||
         arte.icones.length !== copy?.titulos?.length || arte.icones.some((icon) => !Number.isInteger(icon) || icon < 0 || icon > 8))) {
         fail("associe um ícone de zero a oito a cada etapa do método");
       }
@@ -100,17 +125,35 @@ export function planEditorial(data, documents, base) {
       if (amounts.some((amount) => !evidence.has(amount))) fail("confirme a origem literal de cada valor ou percentual exibido");
     }
 
-    plan.push({ slide, block: bloco, archetype: arquetipo, objective: copy?.titulo, fala, pacto, factRefs: fontes });
+    plan.push({ slide, block: bloco, archetype: arquetipo, objective: copy?.titulo, fala, pact: pacto, factRefs: fontes });
+    const institutionalPhotos = Array.isArray(arte?.fotos) && Object.hasOwn(institutionalCodes, arte.abertura) &&
+      !fotosInvalidas(arte.fotos) ? arte.fotos : [];
+    const photos = [];
+    const photoSlots = institutionalPhotos.map(({ rotulo, imagem }) => {
+      if (!imagem) return { label: rotulo };
+      const index = photos.length;
+      photos.push(asset(imagem));
+      return { label: rotulo, index };
+    });
     deck.slides.push({ presentation: "editorial", archetype: arquetipo, context: bloco, layoutVariant: layout,
       tone: tom, copy, theme: marca.theme, mockup,
-      art: arte && { variant: arte.variante, motif: arte.motivo, object: arte.objeto, step: arte.etapa, surface: arte.cena3d?.superficie, reference: arte.referencia, reservation: arte.referencia === "full-stack" && data.roteiroEditorial.quadroComercial?.reserva != null, demonstration: arte.demonstracao, icons: arte.icones },
-      assets: { logo: tom === "light" && arte?.referencia !== "full-stack" ? lightLogo : logo, destaque: visual && asset(visual), imagens: imagens?.map(asset),
+      art: arte && { variant: arte.variante, motif: arte.motivo, object: arte.objeto, step: arte.etapa, surface: arte.cena3d?.superficie, reference: arte.referencia, reservation: arte.referencia === "full-stack" && data.roteiroEditorial.quadroComercial?.reserva != null, demonstration: arte.demonstracao, icons: arte.icones, scenario: arte.cenario, emphasis: arte.enfase, institutional: arte.abertura, photoSlots },
+      assets: { logo: tom === "light" && arte?.referencia !== "full-stack" ? lightLogo : logo, destaque: visual && asset(visual), imagens: institutionalPhotos.length ? photos : imagens?.map(asset),
         fundo: arte?.fundo && asset(arte.fundo), recorte: arte?.recorte && asset(arte.recorte),
         objeto3d: arte?.cena3d?.imagem && asset(arte.cena3d.imagem) } });
   });
   if (seenBlock !== blocks.length - 1) missing.push("O roteiro editorial precisa incluir o fechamento.");
   const commercial = data.roteiroEditorial.quadroComercial == null ? null : checkCommercialFramework(data.roteiroEditorial.quadroComercial, slides);
   if (commercial) missing.push(...commercial.errors);
+  if (data.roteiroEditorial.frameworkRigoroso === true && !missing.length) {
+    missing.push(...checkFrameworkCompleteness(deck.slides, plan, commercial?.summary));
+    if (!deck.designStylesheet) missing.push("Informe a direção de arte autoral da marca.");
+  }
   const warnings = Array.isArray(pendencias) ? pendencias : [];
   return { missing, warnings: [...warnings, ...(commercial?.warnings ?? [])], commercialFramework: commercial?.summary, plan, brandBoard, deck };
+}
+
+function fotosInvalidas(photos) {
+  return photos.some((photo) => !short(photo?.rotulo, 66) || (photo.imagem != null &&
+    (!short(photo.imagem.src, 500) || !short(photo.imagem.alt, 240))));
 }

@@ -22,6 +22,8 @@ de apresentações do mercado brasileiro.
 - `Scripts/` (POP-054 Apresentação, POP-055/564 Fechamento): pactos, ancoragem, justificativa C.A.F.
 - [Produção autônoma](../../knowledge/producao-autonoma.md) e `knowledge/` (framework, copy-rules, anchoring, closing, archetypes/)
 
+- [Roteiro do closer](../../knowledge/roteiro-closer.md), os três scripts adaptados do Replicador de Processos.
+
 ## Responsabilidades
 1. **Biblioteca de arquétipos (conteúdo)**: objetivo, campos, limites, fórmulas de copy, exemplos reais.
 2. **Storyboard**: sequência de slides por bloco, arquétipo, objetivo e pacto de cada um; ritmo de ~20 min de pitch + ~5 min de ancoragem.

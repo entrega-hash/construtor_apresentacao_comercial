@@ -1,6 +1,6 @@
-# Framework dos seis blocos
+# Framework comercial
 
-Em produção autônoma, siga o [protocolo de produção](producao-autonoma.md) para gates internos, marca e entrega.
+Em produção autônoma, siga os oito momentos e as telas obrigatórias do [protocolo de produção](producao-autonoma.md). Os seis blocos no esquema editorial agrupam preço regular, razão para a queda e preço para fechar sob Fechamento.
 
 O agente transforma o briefing de **uma empresa vendedora e um produto principal** em um roteiro de apresentação para o closer. Cada slide tem uma função comercial, fatos de origem e uma nota de fala. O diagnóstico SPIN, a negociação, o rito de pagamento e a indicação ficam com o closer.
 

@@ -2,6 +2,8 @@ import { SlideFrame } from "../SlideFrame.js";
 import { DeliveryDemonstration } from "./DeliveryDemonstration.js";
 import { FullStackCommercial } from "./FullStackCommercial.js";
 import { MethodFlow, MethodWheel } from "./MethodDiagram.js";
+import { Scenario } from "./Scenario.js";
+import { Institutional, type PhotoSlot } from "./Institutional.js";
 import type { CatalogCode } from "../catalog.js";
 import type { SlideAsset, SlideProps } from "../types.js";
 
@@ -29,6 +31,10 @@ export type EditorialSlide = SlideProps<Copy, "hero" | "statement" | "split" | "
     reference?: "full-stack";
     demonstration?: boolean;
     reservation?: boolean;
+    scenario?: "inferno" | "ceu" | "riscos";
+    emphasis?: string;
+    institutional?: "capa" | "promessa" | "mosaico" | "trajetoria";
+    photoSlots?: readonly PhotoSlot[];
     icons?: readonly number[];
   };
 };
@@ -77,7 +83,11 @@ function Mockup({ kind, title, fields, object, brand, scene, surface }: {
 
 export function Editorial({ archetype, context, copy, assets, theme, layoutVariant, tone, mockup, art }: EditorialSlide) {
   if (art?.reference === "full-stack") return <FullStackCommercial {...{ archetype, context, copy, assets, art, theme }} />;
+  if (art?.institutional) return <Institutional {...{ archetype, context, copy, assets, theme }} kind={art.institutional} slots={art.photoSlots} emphasis={art.emphasis} />;
+  if (art?.scenario) return <Scenario {...{ archetype, context, copy, assets, theme }} kind={art.scenario} icons={art.icons} />;
   const { titulo, chamada, texto, titulos = [], detalhes = [], nota, valor, mockupTitulo, mockupCampos, centro } = copy;
+  const emphasis = art?.emphasis;
+  const emphasisStart = emphasis ? titulo.indexOf(emphasis) : -1;
   const image = assets.destaque;
   const wheel = layoutVariant === "method-wheel";
   const flow = layoutVariant === "method-flow";
@@ -89,7 +99,7 @@ export function Editorial({ archetype, context, copy, assets, theme, layoutVaria
       data-variant={art?.variant} data-motif={art?.motif} data-method-scene={Boolean(methodScene)}
       data-delivery-demo={Boolean(demonstration)} data-gallery={(layoutVariant === "cards" || layoutVariant === "timeline") && Boolean(assets.imagens?.length)}>
       {assets.fundo ? <div className="editorial-scene"><img src={assets.fundo.src} alt={assets.fundo.alt} /></div> : null}
-      {art?.motif ? <div className="editorial-motif" aria-hidden="true" /> : null}
+      {art?.motif ? <div className="editorial-motif" data-layout-guide aria-hidden="true" /> : null}
       {assets.recorte ? <img className="editorial-cutout" src={assets.recorte.src} alt={assets.recorte.alt} /> : null}
       {art?.step && !wheel && !flow ? <div className="editorial-progress" role="img" aria-label={`Etapa ${art.step} de 5`}>
         {[1, 2, 3, 4, 5].map(step => <span data-active={step === art.step} key={step} />)}
@@ -97,7 +107,7 @@ export function Editorial({ archetype, context, copy, assets, theme, layoutVaria
       {image && layoutVariant === "hero" ? <img className="editorial-background" src={image.src} alt={image.alt} /> : null}
       <div className="editorial-heading">
         {chamada ? <p className="editorial-kicker">{chamada}</p> : null}
-        <h1>{titulo}</h1>
+        <h1>{emphasis && emphasisStart >= 0 ? <>{titulo.slice(0, emphasisStart)}<em>{emphasis}</em>{titulo.slice(emphasisStart + emphasis.length)}</> : titulo}</h1>
         {texto && !(wheel && art?.step) ? <p className="editorial-deckline">{texto}</p> : null}
         {valor && layoutVariant !== "pricing-table" ? <p className="editorial-value">{valor}</p> : null}
       </div>

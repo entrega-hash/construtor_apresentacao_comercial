@@ -5,13 +5,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 import { readJson } from "./sources.mjs";
-import { approveRun, approvedRun, closerNotes, deliveryRun, exportNotes, prepareCase, reviewedRun } from "./workflow.mjs";
+import { approveRun, approvedRun, closerMarkdown, closerNotes, deliveryRun, exportNotes, prepareCase, reviewedRun } from "./workflow.mjs";
 import { proposeCase, proposeSemanticCase } from "./proposal.mjs";
 import { evaluate } from "./evaluate.mjs";
 
 const templates = new URL("../templates/", import.meta.url);
 const compositor = new URL("dist/index.js", templates);
 const rasterizer = fileURLToPath(new URL("rasterize.py", import.meta.url));
+import { closerSections, validateCloserScript } from "./closer-script.mjs";
+
 const usage = [
   "pnpm engine propose --case <insumos.json> --run <nova-proposta> [--semantic [--product <nome>]]",
   "pnpm engine prepare --case <caso.json> --run <nova-execução> [--draft]",
@@ -19,6 +21,7 @@ const usage = [
   "pnpm engine deliver --run <execução> --out <nova-pasta> [--browser <executável>]",
   "pnpm engine approve --run <execução> --digest <hash-da-revisão> --by <operador>",
   "pnpm engine build --run <execução> --out <nova-pasta> [--browser <executável>]",
+  "pnpm engine closer --deck <deck.json> --script <roteiro.json> --out <nova-pasta>",
   "pnpm engine render --slides <slides.json> --out <nova-pasta> [--browser <executável>]",
   "pnpm engine eval --corpus <golden.json> --out <nova-pasta>",
 ].join("\n");
@@ -56,6 +59,7 @@ function prepareSlides(deck, inputDir) {
   };
   const localImage = (asset) => ({ ...asset, src: src(asset.src) });
   return {
+    designStylesheetHref: deck.designStylesheet && src(deck.designStylesheet),
     fonts: (deck.fonts ?? []).map((font) => ({ ...font, src: src(font.src) })),
     slides: deck.slides.map((slide, index) => {
       const { archetype, layoutVariant, copy, theme, context, assets = {} } = slide;
@@ -99,7 +103,8 @@ async function renderDeck(deck, inputDir, out, browser, snapshot) {
     const rasterArgs = [rasterizer, browserPdf, deliverable, String(deck.slides.length)];
     if (snapshot) {
       const check = join(stage, "qa-input.json");
-      writeFileSync(check, JSON.stringify({ copy: deck.slides.map((slide) => slide.copy), notes: closerNotes(snapshot), preview: snapshot.draft === true }), "utf8");
+      writeFileSync(check, JSON.stringify({ copy: deck.slides.map((slide) => slide.copy), notes: closerNotes(snapshot), preview: snapshot.draft === true,
+        ...(snapshot.closerScript ? { script: closerSections(snapshot.closerScript), title: deck.title, context: snapshot.closerScript.contexto } : {}) }), "utf8");
       rasterArgs.push(check);
     }
     const rasterTimeout = Math.max(180_000, deck.slides.length * 8_000);
@@ -129,6 +134,7 @@ async function main() {
     build: { run: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
     preview: { run: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
     deliver: { run: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
+    closer: { deck: { type: "string" }, script: { type: "string" }, out: { type: "string" } },
     render: { slides: { type: "string" }, out: { type: "string" }, browser: { type: "string" } },
     eval: { corpus: { type: "string" }, out: { type: "string" } },
   };
@@ -168,6 +174,31 @@ async function main() {
   if (action === "deliver" && values.run && values.out) {
     const snapshot = deliveryRun(values.run);
     await renderDeck(snapshot.deck, resolve(values.run), values.out, values.browser, snapshot);
+    return;
+  }
+  if (action === "closer" && values.deck && values.script && values.out) {
+    const deckPath = resolve(values.deck);
+    const deck = readJson(deckPath);
+    const closerScript = readJson(resolve(values.script));
+    validateCloserScript(closerScript, deck.slides);
+    if (deck.plan?.length !== deck.slides.length) throw new Error("O deck exportado precisa conter o mapa dos slides.");
+    const slides = join(dirname(deckPath), "apresentacao-leve.pdf");
+    if (!existsSync(slides)) throw new Error("O PDF leve do deck deve estar ao lado do deck.json.");
+    const output = resolve(values.out);
+    mkdirSync(output);
+    const input = join(output, "roteiro-para-pdf.json");
+    try {
+      const snapshot = { deck, plan: deck.plan, closerScript, draft: deck.draft };
+      writeFileSync(input, JSON.stringify({
+        notes: closerNotes(snapshot), script: closerSections(closerScript), title: deck.title,
+        context: closerScript.contexto, preview: deck.draft === true,
+      }));
+      run(process.env.ENGINE_PYTHON ?? "python", [rasterizer, "--closer-only", slides, output, input], "Exportação do roteiro", 120_000);
+      writeFileSync(join(output, "roteiro-do-closer.md"), closerMarkdown(snapshot), { flag: "wx" });
+    } finally {
+      if (existsSync(input)) rmSync(input);
+    }
+    console.log(join(output, "roteiro-do-closer.pdf"));
     return;
   }
   if (action === "render" && values.slides && values.out) {

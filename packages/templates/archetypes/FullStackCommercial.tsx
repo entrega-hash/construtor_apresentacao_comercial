@@ -4,7 +4,7 @@ import type { EditorialSlide } from "./Editorial.js";
 type CommercialSlide = Pick<EditorialSlide, "archetype" | "context" | "copy" | "assets" | "art" | "theme">;
 
 export function FullStackCommercial({ archetype, context, copy, assets, art, theme }: CommercialSlide) {
-  const { titulo, chamada, texto, titulos = [], detalhes = [], nota, valor, parcela, entrada } = copy;
+  const { titulo, chamada, texto, titulos = [], detalhes = [], nota, valor, parcela, entrada, centro } = copy;
   const logo = assets.logo ? <img className="fullstack-logo" src={assets.logo.src} alt={assets.logo.alt} /> : null;
   const phase = art?.step ?? 1;
   const reservation = art?.reservation;
@@ -25,14 +25,25 @@ export function FullStackCommercial({ archetype, context, copy, assets, art, the
   } as CSSProperties;
 
   return <section className="slide fullstack-commerce" data-archetype={archetype} data-reservation={reservation} aria-label={`${context} · ${titulo}`} style={style}>
-    {archetype === "A03" ? <>
+    {archetype === "A02" ? <>
+      <div className="fullstack-split-brand">{logo}{chamada ? <small>{chamada}</small> : null}</div>
+      <div className="fullstack-anchor-question fullstack-value-price">
+        <h1>{titulo}</h1>
+        <div className="fullstack-value-pair">
+          <div><h2>{titulos[0]}</h2><p>{detalhes[0]}</p></div>
+          <span aria-hidden="true">×</span>
+          <div><h2>{titulos[1]}</h2><p>{detalhes[1]}</p></div>
+        </div>
+        {texto ? <p>{texto}</p> : null}{nota ? <small>{nota}</small> : null}
+      </div>
+    </> : archetype === "A03" ? <>
       <header className="fullstack-anchor-head">{logo}<h1>{titulo}</h1>{chamada ? <span>{chamada}</span> : null}</header>
       <ul className="fullstack-anchor-list">{titulos.map((item, index) => <li key={index}>
         <span className="fullstack-anchor-item">{item}</span><span className="fullstack-leader" aria-hidden="true" /><strong>{detalhes[index]}</strong>
       </li>)}</ul>
       <div className="fullstack-anchor-footer">
         <div>{texto ? <p>{texto}</p> : null}{nota ? <small>{nota}</small> : null}</div>
-        {valor ? <div className="fullstack-anchor-total"><span>Total recebido</span><strong>{valor}</strong></div> : null}
+          {valor ? <div className="fullstack-anchor-total"><span>{centro ?? "Total recebido"}</span><strong>{valor}</strong></div> : null}
       </div>
     </> : archetype === "A04" ? <>
       <div className="fullstack-split-brand">{logo}{chamada ? <small>{chamada}</small> : null}</div>
@@ -58,10 +69,10 @@ export function FullStackCommercial({ archetype, context, copy, assets, art, the
       <h1 className="fullstack-caf-heading">{titulo}</h1>
       <div className="fullstack-caf-chart" data-phase={phase}>
         <div className="fullstack-caf-bar"><span /></div>
-        <span className="fullstack-caf-tick fullstack-caf-start">{reservation ? "Escolha do horário" : "Na reunião"}</span>
-        <span className="fullstack-caf-tick fullstack-caf-end">{reservation ? "Dia da consulta" : "Decisão posterior"}</span>
-        {phase >= 2 && <div className="fullstack-caf-costs">{reservation ? "Reserva do horário" : "Custos C.A.F."}{reservation && phase === 2 ? <strong className="fullstack-reservation-amount">{valor}</strong> : null}<span aria-hidden="true">⌄</span></div>}
-        {phase === 3 && <div className="fullstack-caf-saving">{reservation ? "Saldo no atendimento" : "Economia na formalização"}<strong>{valor}</strong><span aria-hidden="true" /></div>}
+        <span className="fullstack-caf-tick fullstack-caf-start">{titulos[0] ?? (reservation ? "Escolha do horário" : "Na reunião")}</span>
+        <span className="fullstack-caf-tick fullstack-caf-end">{titulos[1] ?? (reservation ? "Dia da consulta" : "Decisão posterior")}</span>
+        {phase >= 2 && <div className="fullstack-caf-costs">{titulos[2] ?? (reservation ? "Reserva do horário" : "Custos C.A.F.")}{reservation && phase === 2 ? <strong className="fullstack-reservation-amount">{valor}</strong> : null}<span aria-hidden="true">⌄</span></div>}
+        {phase === 3 && <div className="fullstack-caf-saving">{titulos[3] ?? (reservation ? "Saldo no atendimento" : "Economia na formalização")}<strong>{valor}</strong><span aria-hidden="true" /></div>}
       </div>
       {texto ? <p className="fullstack-caf-caption">{texto}</p> : null}
       {nota ? <p className="fullstack-caf-note">{nota}</p> : null}
@@ -81,7 +92,7 @@ export function FullStackCommercial({ archetype, context, copy, assets, art, the
         <span className="fullstack-offer-star" aria-hidden="true">*</span>
         <h2>{titulos[1]}</h2>
         <p className="fullstack-prominent-price">{detalhes[1]}</p>
-        <p className="fullstack-value-total">{reservation ? "Abatida do valor total" : "À vista"}</p>
+        <p className="fullstack-value-total">{centro ?? (reservation ? "Abatida do valor total" : "À vista")}</p>
         {texto ? <p className="fullstack-offer-rule">{texto}</p> : null}
         {nota ? <p className="fullstack-offer-note">{nota}</p> : null}
       </div>

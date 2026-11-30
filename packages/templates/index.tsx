@@ -22,6 +22,7 @@ export type Slide =
 interface RenderOptions {
   title: string;
   stylesheetHref: string;
+  designStylesheetHref?: string;
   fonts?: readonly FontFace[];
   slides: readonly Slide[];
 }
@@ -30,7 +31,7 @@ function cssString(value: string): string {
   return '"' + value.replace(/["\\\n\r<]/g, (char) => "\\" + char.charCodeAt(0).toString(16) + " ") + '"';
 }
 
-export function renderSlides({ title, stylesheetHref, fonts = [], slides }: RenderOptions): string {
+export function renderSlides({ title, stylesheetHref, designStylesheetHref, fonts = [], slides }: RenderOptions): string {
   const fontCss = fonts.map(({ family, src, weight }) =>
     `@font-face{font-family:${cssString(family)};src:url(${cssString(src)});font-weight:${Array.isArray(weight) ? weight.join(" ") : weight}}`
   ).join("\n");
@@ -40,6 +41,7 @@ export function renderSlides({ title, stylesheetHref, fonts = [], slides }: Rend
         <meta charSet="utf-8" />
         <title>{title}</title>
         <link rel="stylesheet" href={stylesheetHref} />
+        {designStylesheetHref ? <link rel="stylesheet" href={designStylesheetHref} /> : null}
         {fontCss ? <style>{fontCss}</style> : null}
       </head>
       <body>
